@@ -10,60 +10,54 @@ import {
   Legend,
 } from 'recharts';
 import type { PillarId, PillarScore } from '@/types/assessment';
+import { ASSESSMENT_DATA } from '@/data/assessment-data';
 
 interface RadarChartProps {
   pillarScores: Record<PillarId, PillarScore>;
 }
 
-const PILLAR_LABELS: Record<PillarId, string> = {
-  dados: 'Dados & Analytics',
-  pessoas: 'Pessoas & Governança',
-  processos: 'Processos',
-  tecnologia: 'Tecnologia',
-};
-
 export function RadarChart({ pillarScores }: RadarChartProps) {
-  const data = (Object.keys(PILLAR_LABELS) as PillarId[]).map((id) => ({
-    pillar: PILLAR_LABELS[id],
-    atual: pillarScores[id].percentage,
-    bestInClass: 100,
+  const data = ASSESSMENT_DATA.map((p) => ({
+    pillar: p.shortName,
+    atual: pillarScores[p.id].percentage,
+    aiFirst: 100,
   }));
 
   return (
     <div className="h-[320px] w-full sm:h-[400px]">
       <ResponsiveContainer width="100%" height="100%">
         <RechartsRadar data={data} outerRadius="70%">
-          <PolarGrid stroke="#374151" />
+          <PolarGrid stroke="#1c2c52" />
           <PolarAngleAxis
             dataKey="pillar"
-            tick={{ fill: '#e5e7eb', fontSize: 12 }}
+            tick={{ fill: '#e5e9f2', fontSize: 11 }}
             tickLine={false}
           />
           <PolarRadiusAxis
             angle={90}
             domain={[0, 100]}
-            tick={{ fill: '#6b7280', fontSize: 10 }}
-            stroke="#374151"
+            tick={{ fill: '#8b9bbd', fontSize: 10 }}
+            stroke="#1c2c52"
           />
           <Radar
-            name="Best-in-Class"
-            dataKey="bestInClass"
-            stroke="#6b7280"
-            fill="#6b7280"
-            fillOpacity={0.15}
+            name="AI First"
+            dataKey="aiFirst"
+            stroke="#8b9bbd"
+            fill="#8b9bbd"
+            fillOpacity={0.12}
             strokeWidth={1}
             strokeDasharray="4 4"
           />
           <Radar
-            name="Análise Atual"
+            name="Sua empresa"
             dataKey="atual"
-            stroke="#7030A0"
-            fill="#7030A0"
-            fillOpacity={0.5}
+            stroke="#00aeef"
+            fill="#00aeef"
+            fillOpacity={0.45}
             strokeWidth={2}
           />
           <Legend
-            wrapperStyle={{ color: '#e5e7eb', fontSize: 12, paddingTop: 8 }}
+            wrapperStyle={{ color: '#e5e9f2', fontSize: 12, paddingTop: 8 }}
             iconType="circle"
           />
         </RechartsRadar>

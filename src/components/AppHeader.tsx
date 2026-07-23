@@ -20,8 +20,8 @@ export function AppHeader({ right }: AppHeaderProps) {
           />
           <div className="flex flex-col leading-tight">
             <span className="text-sm font-semibold tracking-wide text-white">IAgentics</span>
-            <span className="text-[10px] uppercase tracking-widest text-brand-muted">
-              Procurement Maturity Assessment
+            <span className="text-[10px] uppercase tracking-widest text-brand-cyan">
+              IA Spend Lab
             </span>
           </div>
         </Link>

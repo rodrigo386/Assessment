@@ -15,14 +15,14 @@ export function QuestionCard({ option, selected, onSelect }: QuestionCardProps) 
       className={[
         'flex w-full items-center gap-4 rounded-lg border px-4 py-3 text-left transition',
         selected
-          ? 'border-brand-purple bg-brand-purple/15 shadow-[0_0_0_1px_#7030A0]'
-          : 'border-brand-border bg-brand-surface hover:border-brand-purple/60',
+          ? 'border-brand-cyan bg-brand-cyan/15 shadow-[0_0_0_1px_#00aeef]'
+          : 'border-brand-border bg-brand-surface hover:border-brand-cyan/60',
       ].join(' ')}
     >
       <span
         className={[
           'flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-lg font-bold',
-          selected ? 'bg-brand-purple text-white' : 'bg-brand-border text-brand-purple-light',
+          selected ? 'bg-brand-cyan text-brand-dark' : 'bg-brand-border text-brand-cyan-light',
         ].join(' ')}
       >
         {option.value}

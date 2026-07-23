@@ -1,41 +1,40 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { Answer, CompanyInfo, ScoreValue } from '@/types/assessment';
+import type { Answer, Lead, ScoreValue } from '@/types/assessment';
 import { ALL_QUESTIONS } from '@/data/assessment-data';
 
 interface AssessmentState {
-  company: CompanyInfo | null;
+  lead: Lead | null;
   answers: Record<string, Answer>;
   currentQuestionIndex: number;
   isComplete: boolean;
 
-  setCompany: (info: CompanyInfo) => void;
-  setAnswer: (questionId: string, score: ScoreValue, comment: string) => void;
+  setLead: (lead: Lead) => void;
+  setAnswer: (questionId: string, score: ScoreValue) => void;
   goToQuestion: (index: number) => void;
   nextQuestion: () => void;
   previousQuestion: () => void;
   completeAssessment: () => void;
   reset: () => void;
-
 }
 
-const TOTAL_QUESTIONS = ALL_QUESTIONS.length; // 8
+const TOTAL_QUESTIONS = ALL_QUESTIONS.length; // 24
 
 export const useAssessmentStore = create<AssessmentState>()(
   persist(
     (set, get) => ({
-      company: null,
+      lead: null,
       answers: {},
       currentQuestionIndex: 0,
       isComplete: false,
 
-      setCompany: (info) => set({ company: info }),
+      setLead: (lead) => set({ lead }),
 
-      setAnswer: (questionId, score, comment) =>
+      setAnswer: (questionId, score) =>
         set((state) => ({
           answers: {
             ...state.answers,
-            [questionId]: { questionId, score, comment },
+            [questionId]: { questionId, score },
           },
         })),
 
@@ -61,7 +60,7 @@ export const useAssessmentStore = create<AssessmentState>()(
       completeAssessment: () => set({ isComplete: true }),
 
       reset: () => set({
-        company: null,
+        lead: null,
         answers: {},
         currentQuestionIndex: 0,
         isComplete: false,
@@ -69,10 +68,10 @@ export const useAssessmentStore = create<AssessmentState>()(
 
     }),
     {
-      name: 'iagentics-assessment-v3',
+      name: 'iagentics-ia-spend-lab-v1',
       storage: createJSONStorage(() => (typeof window !== 'undefined' ? window.localStorage : (undefined as unknown as Storage))),
       partialize: (state) => ({
-        company: state.company,
+        lead: state.lead,
         answers: state.answers,
         currentQuestionIndex: state.currentQuestionIndex,
         isComplete: state.isComplete,

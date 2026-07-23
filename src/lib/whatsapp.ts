@@ -1,23 +1,24 @@
-import type { AssessmentResult, CompanyInfo } from '@/types/assessment';
+import type { AssessmentResult, Lead } from '@/types/assessment';
+import { ASSESSMENT_DATA } from '@/data/assessment-data';
+import { SITE_CONFIG } from '@/data/site-config';
 
-export function buildWhatsAppText(company: CompanyInfo, result: AssessmentResult): string {
-  const p = result.pillarScores;
+export function buildWhatsAppText(lead: Lead, result: AssessmentResult): string {
+  const pillarLines = ASSESSMENT_DATA.map(
+    (p) => `• ${p.shortName}: ${result.pillarScores[p.id].percentage}%`,
+  );
   return [
-    `🔍 Assessment de Maturidade — ${company.companyName}`,
-    `📊 Pontuação: ${result.totalScore}/40 (${result.totalPercentage}%)`,
-    `📋 Classificação: ${result.classification.label}`,
+    `Olá, IAgentics! Acabei de fazer o diagnóstico do IA Spend Lab e quero falar com um especialista.`,
     ``,
-    `Pilares:`,
-    `• Dados & Analytics: ${p.dados.percentage}%`,
-    `• Pessoas & Governança: ${p.pessoas.percentage}%`,
-    `• Processos: ${p.processos.percentage}%`,
-    `• Tecnologia: ${p.tecnologia.percentage}%`,
+    `🏢 Empresa: ${lead.company}`,
+    `👤 ${lead.name} — ${lead.role}`,
+    `📊 Maturidade em IA: ${result.level.label} (${result.totalPercentage}%)`,
     ``,
-    `💡 Gerado por IAgentics | www.iagentics.com.br`,
+    `Dimensões:`,
+    ...pillarLines,
   ].join('\n');
 }
 
-export function buildWhatsAppURL(company: CompanyInfo, result: AssessmentResult): string {
-  const text = buildWhatsAppText(company, result);
-  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+export function buildWhatsAppURL(lead: Lead, result: AssessmentResult): string {
+  const text = buildWhatsAppText(lead, result);
+  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

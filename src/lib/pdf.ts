@@ -1,4 +1,5 @@
-import type { CompanyInfo } from '@/types/assessment';
+import type { Lead } from '@/types/assessment';
+import { SITE_CONFIG } from '@/data/site-config';
 
 function slugify(input: string): string {
   return input
@@ -10,7 +11,7 @@ function slugify(input: string): string {
     .slice(0, 40);
 }
 
-export async function exportResultsPDF(company: CompanyInfo): Promise<void> {
+export async function exportResultsPDF(lead: Lead): Promise<void> {
   const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
     import('html2canvas-pro'),
     import('jspdf'),
@@ -30,7 +31,7 @@ export async function exportResultsPDF(company: CompanyInfo): Promise<void> {
   try {
     const canvas = await html2canvas(container, {
       scale: 2,
-      backgroundColor: '#0a0a0a', // dark background — matches the app theme
+      backgroundColor: '#050b1e', // deep navy — matches the app theme
       useCORS: true,
     });
 
@@ -57,22 +58,23 @@ export async function exportResultsPDF(company: CompanyInfo): Promise<void> {
     const imgData = canvas.toDataURL('image/png');
 
     // Fill the PDF background with dark color (jsPDF default is white page)
-    pdf.setFillColor(10, 10, 10); // #0a0a0a
+    pdf.setFillColor(5, 11, 30); // #050b1e
     pdf.rect(0, 0, pageWidth, pageHeight, 'F');
 
     pdf.addImage(imgData, 'PNG', xOffset, margin, imgWidth, imgHeight);
 
     // Footer — light text on dark background
     pdf.setFontSize(7);
-    pdf.setTextColor(156, 163, 175); // #9ca3af (brand-muted)
+    pdf.setTextColor(148, 163, 184); // slate-400
     pdf.text(
-      'Relatório gerado por IAgentics | www.iagentics.com.br',
+      `Diagnóstico IA Spend Lab — gerado por ${SITE_CONFIG.companyName} | www.iagentics.com.br`,
       pageWidth / 2,
       pageHeight - 5,
       { align: 'center' },
     );
 
-    const filename = `iagentics-assessment-${slugify(company.companyName)}-${company.assessmentDate}.pdf`;
+    const today = new Date().toISOString().slice(0, 10);
+    const filename = `ia-spend-lab-diagnostico-${slugify(lead.company)}-${today}.pdf`;
     pdf.save(filename);
   } finally {
     document.body.classList.remove('pdf-export');

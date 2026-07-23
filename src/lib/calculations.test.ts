@@ -3,178 +3,125 @@ import {
   calculatePillarScore,
   calculateTotalScore,
   calculateTotalPercentage,
-  getClassification,
-  calculateFinancialImpact,
+  getMaturityLevel,
   computeResult,
 } from './calculations';
-import { CLASSIFICATIONS } from '@/data/assessment-data';
-import type { Answer, CompanyInfo } from '@/types/assessment';
+import { ALL_QUESTIONS, MATURITY_LEVELS, PILLAR_IDS, TOTAL_MAX } from '@/data/assessment-data';
+import type { Answer, ScoreValue } from '@/types/assessment';
 
-function answer(id: string, score: 0 | 1 | 2 | 3 | 4 | 5, comment = ''): Answer {
-  return { questionId: id, score, comment };
+function answer(id: string, score: ScoreValue): Answer {
+  return { questionId: id, score };
 }
 
 function answerMap(entries: Answer[]): Record<string, Answer> {
   return Object.fromEntries(entries.map(a => [a.questionId, a]));
 }
 
+function allAnswers(score: ScoreValue): Record<string, Answer> {
+  return answerMap(ALL_QUESTIONS.map(q => answer(q.id, score)));
+}
+
+describe('assessment structure', () => {
+  it('has 24 questions across 6 pillars', () => {
+    expect(ALL_QUESTIONS).toHaveLength(24);
+    expect(PILLAR_IDS).toHaveLength(6);
+    expect(TOTAL_MAX).toBe(72);
+  });
+});
+
 describe('calculatePillarScore', () => {
   it('returns 0 when no answers', () => {
-    expect(calculatePillarScore('dados', {})).toEqual({ score: 0, max: 10, percentage: 0 });
+    expect(calculatePillarScore('dados', {})).toEqual({ score: 0, max: 12, percentage: 0 });
   });
 
-  it('sums 2 answers in the same pillar', () => {
-    const answers = answerMap([answer('1.1', 3), answer('1.2', 4)]);
-    expect(calculatePillarScore('dados', answers)).toEqual({ score: 7, max: 10, percentage: 70 });
+  it('sums the 4 answers of the pillar', () => {
+    const answers = answerMap([
+      answer('2.1', 3),
+      answer('2.2', 2),
+      answer('2.3', 1),
+      answer('2.4', 0),
+    ]);
+    expect(calculatePillarScore('dados', answers)).toEqual({ score: 6, max: 12, percentage: 50 });
   });
 
   it('ignores answers from other pillars', () => {
-    const answers = answerMap([answer('1.1', 3), answer('2.1', 5)]);
-    expect(calculatePillarScore('dados', answers)).toEqual({ score: 3, max: 10, percentage: 30 });
-  });
-
-  it('returns 100% when both answers are max', () => {
-    const answers = answerMap([answer('4.1', 5), answer('4.2', 5)]);
-    expect(calculatePillarScore('tecnologia', answers)).toEqual({ score: 10, max: 10, percentage: 100 });
+    const answers = answerMap([answer('1.1', 3), answer('2.1', 2)]);
+    expect(calculatePillarScore('dados', answers).score).toBe(2);
   });
 });
 
-describe('calculateTotalScore', () => {
-  it('returns 0 for empty answers', () => {
-    expect(calculateTotalScore({})).toBe(0);
+describe('totals', () => {
+  it('sums all answers and computes percentage over 72', () => {
+    const answers = allAnswers(3);
+    const total = calculateTotalScore(answers);
+    expect(total).toBe(72);
+    expect(calculateTotalPercentage(total)).toBe(100);
   });
 
-  it('sums all 8 answers', () => {
-    const answers = answerMap([
-      answer('1.1', 3), answer('1.2', 4),
-      answer('2.1', 2), answer('2.2', 3),
-      answer('3.1', 4), answer('3.2', 5),
-      answer('4.1', 2), answer('4.2', 1),
-    ]);
-    expect(calculateTotalScore(answers)).toBe(24);
-  });
-
-  it('returns 40 when all answers are 5', () => {
-    const answers = answerMap([
-      answer('1.1', 5), answer('1.2', 5),
-      answer('2.1', 5), answer('2.2', 5),
-      answer('3.1', 5), answer('3.2', 5),
-      answer('4.1', 5), answer('4.2', 5),
-    ]);
-    expect(calculateTotalScore(answers)).toBe(40);
+  it('rounds percentage to 1 decimal', () => {
+    expect(calculateTotalPercentage(1)).toBe(1.4); // 1/72
   });
 });
 
-describe('calculateTotalPercentage', () => {
-  it('0 points → 0%', () => expect(calculateTotalPercentage(0)).toBe(0));
-  it('40 points → 100%', () => expect(calculateTotalPercentage(40)).toBe(100));
-  it('20 points → 50%', () => expect(calculateTotalPercentage(20)).toBe(50));
-  it('24 points → 60%', () => expect(calculateTotalPercentage(24)).toBe(60));
-  it('rounds to 1 decimal place', () => {
-    expect(calculateTotalPercentage(13)).toBe(32.5);
-  });
-});
-
-describe('getClassification', () => {
-  it('0% → BAIXA', () => expect(getClassification(0).id).toBe('baixa'));
-  it('30% → BAIXA', () => expect(getClassification(30).id).toBe('baixa'));
-  it('30.99% → BAIXA', () => expect(getClassification(30.99).id).toBe('baixa'));
-  it('31% → MÉDIA', () => expect(getClassification(31).id).toBe('media'));
-  it('50% → MÉDIA', () => expect(getClassification(50).id).toBe('media'));
-  it('50.99% → MÉDIA', () => expect(getClassification(50.99).id).toBe('media'));
-  it('51% → ALTA', () => expect(getClassification(51).id).toBe('alta'));
-  it('59% → ALTA', () => expect(getClassification(59).id).toBe('alta'));
-  it('59.99% → ALTA', () => expect(getClassification(59.99).id).toBe('alta'));
-  it('60% → BEST IN CLASS', () => expect(getClassification(60).id).toBe('best-in-class'));
-  it('100% → BEST IN CLASS', () => expect(getClassification(100).id).toBe('best-in-class'));
-});
-
-describe('calculateFinancialImpact', () => {
-  it('BAIXA with 100k spend → 8k..15k', () => {
-    const r = calculateFinancialImpact(100_000, CLASSIFICATIONS.baixa);
-    expect(r.minLossPercent).toBe(8);
-    expect(r.maxLossPercent).toBe(15);
-    expect(r.minLossAmount).toBe(8_000);
-    expect(r.maxLossAmount).toBe(15_000);
-    expect(r.message).toContain('8%');
-    expect(r.message).toContain('15%');
+describe('getMaturityLevel', () => {
+  it('maps "todos não" to Inicial', () => {
+    expect(getMaturityLevel(0).id).toBe('inicial');
+    expect(getMaturityLevel(29.9).id).toBe('inicial');
   });
 
-  it('MÉDIA with 100k spend → 3k..8k', () => {
-    const r = calculateFinancialImpact(100_000, CLASSIFICATIONS.media);
-    expect(r.minLossAmount).toBe(3_000);
-    expect(r.maxLossAmount).toBe(8_000);
+  it('maps "às vezes" (33%) to Emergente', () => {
+    expect(getMaturityLevel(30).id).toBe('emergente');
+    expect(getMaturityLevel(33.3).id).toBe('emergente');
+    expect(getMaturityLevel(54.9).id).toBe('emergente');
   });
 
-  it('ALTA with 100k spend → up to 3k', () => {
-    const r = calculateFinancialImpact(100_000, CLASSIFICATIONS.alta);
-    expect(r.minLossPercent).toBe(0);
-    expect(r.maxLossPercent).toBe(3);
-    expect(r.minLossAmount).toBe(0);
-    expect(r.maxLossAmount).toBe(3_000);
-    expect(r.message).toContain('até');
+  it('maps "definido" (66.7%) to Estruturado', () => {
+    expect(getMaturityLevel(55).id).toBe('estruturado');
+    expect(getMaturityLevel(66.7).id).toBe('estruturado');
+    expect(getMaturityLevel(84.9).id).toBe('estruturado');
   });
 
-  it('BEST IN CLASS → nulls + "topo" message', () => {
-    const r = calculateFinancialImpact(100_000, CLASSIFICATIONS['best-in-class']);
-    expect(r.minLossPercent).toBeNull();
-    expect(r.maxLossPercent).toBeNull();
-    expect(r.minLossAmount).toBeNull();
-    expect(r.maxLossAmount).toBeNull();
-    expect(r.message.toLowerCase()).toContain('topo');
-  });
-
-  it('spend = 0 → zero amounts, no crash', () => {
-    const r = calculateFinancialImpact(0, CLASSIFICATIONS.baixa);
-    expect(r.minLossAmount).toBe(0);
-    expect(r.maxLossAmount).toBe(0);
-  });
-
-  it('USD currency produces "US$" in the message', () => {
-    const r = calculateFinancialImpact(100_000, CLASSIFICATIONS.baixa, 'USD');
-    expect(r.message).toContain('US$');
-    expect(r.message).not.toContain('R$');
+  it('maps "sempre/integrado" to Líder', () => {
+    expect(getMaturityLevel(85).id).toBe('lider');
+    expect(getMaturityLevel(100).id).toBe('lider');
   });
 });
 
 describe('computeResult', () => {
-  const company: CompanyInfo = {
-    companyName: 'Empresa Teste',
-    assessmentDate: '2026-04-09',
-    annualSpend: 1_000_000,
-    currency: 'BRL',
-  };
-
-  it('computes complete result for happy path', () => {
-    const answers = answerMap([
-      answer('1.1', 3), answer('1.2', 4),
-      answer('2.1', 2), answer('2.2', 3),
-      answer('3.1', 4), answer('3.2', 5),
-      answer('4.1', 2), answer('4.2', 1),
-    ]);
-    const r = computeResult(company, answers);
-    expect(r.totalScore).toBe(24);
-    expect(r.totalPercentage).toBe(60);
-    expect(r.classification.id).toBe('best-in-class');
-    expect(r.pillarScores.dados).toEqual({ score: 7, max: 10, percentage: 70 });
-    expect(r.pillarScores.pessoas).toEqual({ score: 5, max: 10, percentage: 50 });
-    expect(r.pillarScores.processos).toEqual({ score: 9, max: 10, percentage: 90 });
-    expect(r.pillarScores.tecnologia).toEqual({ score: 3, max: 10, percentage: 30 });
-    expect(r.financialImpact.message.toLowerCase()).toContain('topo');
+  it('uniform "ocasional" answers produce Emergente with all pillars at 33.3%', () => {
+    const result = computeResult(allAnswers(1));
+    expect(result.totalScore).toBe(24);
+    expect(result.totalPercentage).toBe(33.3);
+    expect(result.level).toBe(MATURITY_LEVELS.emergente);
+    for (const id of PILLAR_IDS) {
+      expect(result.pillarScores[id].percentage).toBe(33.3);
+    }
   });
 
-  it('low score → BAIXA + financial impact', () => {
-    const answers = answerMap([
-      answer('1.1', 1), answer('1.2', 0),
-      answer('2.1', 1), answer('2.2', 1),
-      answer('3.1', 0), answer('3.2', 1),
-      answer('4.1', 1), answer('4.2', 0),
-    ]);
-    const r = computeResult(company, answers);
-    expect(r.totalScore).toBe(5);
-    expect(r.totalPercentage).toBe(12.5);
-    expect(r.classification.id).toBe('baixa');
-    expect(r.financialImpact.minLossAmount).toBe(80_000);
-    expect(r.financialImpact.maxLossAmount).toBe(150_000);
+  it('uniform "integrado" answers produce Líder', () => {
+    const result = computeResult(allAnswers(3));
+    expect(result.level).toBe(MATURITY_LEVELS.lider);
+    expect(result.totalPercentage).toBe(100);
+  });
+
+  it('lists the 3 weakest pillars, lowest first', () => {
+    const answers = allAnswers(3);
+    // Enfraquece "valor" (0%) e "etica" (~8.3%)
+    for (const q of ALL_QUESTIONS.filter(q => q.pillarId === 'valor')) {
+      answers[q.id] = answer(q.id, 0);
+    }
+    for (const q of ALL_QUESTIONS.filter(q => q.pillarId === 'etica')) {
+      answers[q.id] = answer(q.id, 1);
+    }
+    const result = computeResult(answers);
+    expect(result.weakestPillars).toHaveLength(3);
+    expect(result.weakestPillars[0]).toBe('valor');
+    expect(result.weakestPillars[1]).toBe('etica');
+  });
+
+  it('handles empty answers as Inicial', () => {
+    const result = computeResult({});
+    expect(result.totalScore).toBe(0);
+    expect(result.level).toBe(MATURITY_LEVELS.inicial);
   });
 });
