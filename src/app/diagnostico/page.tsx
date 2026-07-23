@@ -8,7 +8,7 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { QuestionCard } from '@/components/QuestionCard';
 import { WizardNav } from '@/components/WizardNav';
 import { useAssessmentStore, TOTAL_ASSESSMENT_QUESTIONS } from '@/store/assessment-store';
-import { ALL_QUESTIONS, SCORE_OPTIONS, getPillarById } from '@/data/assessment-data';
+import { ALL_QUESTIONS, getPillarById } from '@/data/assessment-data';
 import type { ScoreValue } from '@/types/assessment';
 
 const SCORE_VALUES: ScoreValue[] = [0, 1, 2, 3];
@@ -143,7 +143,7 @@ export default function DiagnosticoPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              {SCORE_OPTIONS.map((opt) => (
+              {currentQuestion.options.map((opt) => (
                 <QuestionCard
                   key={opt.value}
                   option={opt}

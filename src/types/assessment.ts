@@ -21,6 +21,7 @@ export interface Question {
   pillarId: PillarId;
   text: string;
   hint?: string;
+  options: ScoreOption[];
 }
 
 export interface Pillar {
