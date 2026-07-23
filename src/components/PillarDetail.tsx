@@ -6,9 +6,10 @@ interface PillarDetailProps {
 }
 
 function colorFor(percentage: number): string {
-  if (percentage < 31) return '#dc2626';
-  if (percentage < 51) return '#f59e0b';
-  return '#10b981';
+  if (percentage < 30) return '#ef4444';
+  if (percentage < 55) return '#f59e0b';
+  if (percentage < 85) return '#00aeef';
+  return '#a855f7';
 }
 
 export function PillarDetail({ pillar, score }: PillarDetailProps) {
@@ -18,7 +19,7 @@ export function PillarDetail({ pillar, score }: PillarDetailProps) {
       <div className="flex items-center justify-between text-sm">
         <div className="flex items-center gap-2 font-medium text-white">
           <span className="text-lg">{pillar.icon}</span>
-          <span>{pillar.name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</span>
+          <span>{pillar.shortName}</span>
         </div>
         <span className="font-mono text-xs text-brand-muted">
           {score.score}/{score.max} · {score.percentage}%

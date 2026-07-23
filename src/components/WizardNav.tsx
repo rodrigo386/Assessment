@@ -21,9 +21,9 @@ export function WizardNav({ canGoBack, canGoForward, isLastQuestion, onBack, onN
         type="button"
         onClick={onNext}
         disabled={!canGoForward}
-        className="rounded-lg bg-brand-purple px-6 py-3 text-sm font-semibold text-white hover:bg-brand-purple-light disabled:cursor-not-allowed disabled:bg-brand-border disabled:text-brand-muted"
+        className="rounded-lg bg-brand-cyan px-6 py-3 text-sm font-semibold text-brand-dark hover:bg-brand-cyan-light disabled:cursor-not-allowed disabled:bg-brand-border disabled:text-brand-muted"
       >
-        {isLastQuestion ? 'Ver Resultado →' : 'Próxima →'}
+        {isLastQuestion ? 'Ver meu resultado →' : 'Próxima →'}
       </button>
     </div>
   );

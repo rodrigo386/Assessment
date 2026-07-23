@@ -1,10 +1,14 @@
-export type ScoreValue = 0 | 1 | 2 | 3 | 4 | 5;
+export type ScoreValue = 0 | 1 | 2 | 3;
 
-export type PillarId = 'dados' | 'pessoas' | 'processos' | 'tecnologia';
+export type PillarId =
+  | 'lideranca'
+  | 'dados'
+  | 'pessoas'
+  | 'etica'
+  | 'processos'
+  | 'valor';
 
-export type ClassificationId = 'baixa' | 'media' | 'alta' | 'best-in-class';
-
-export type Currency = 'BRL' | 'USD';
+export type MaturityLevelId = 'inicial' | 'emergente' | 'estruturado' | 'lider';
 
 export interface ScoreOption {
   value: ScoreValue;
@@ -16,57 +20,55 @@ export interface Question {
   id: string;
   pillarId: PillarId;
   text: string;
-  options: ScoreOption[];
+  hint?: string;
 }
 
 export interface Pillar {
   id: PillarId;
-  number: 1 | 2 | 3 | 4;
+  number: 1 | 2 | 3 | 4 | 5 | 6;
   name: string;
+  shortName: string;
   icon: string;
   description: string;
+  recommendation: string;
   questions: Question[];
 }
 
-export interface CompanyInfo {
-  companyName: string;
-  assessmentDate: string; // ISO yyyy-mm-dd
-  annualSpend: number;    // whole units, no cents
-  currency: Currency;
+export interface Lead {
+  name: string;
+  email: string;
+  company: string;
+  role: string;
+  consent: boolean;
+  capturedAt: string; // ISO timestamp
 }
 
 export interface Answer {
   questionId: string;
   score: ScoreValue;
-  comment: string;
 }
 
-export interface Classification {
-  id: ClassificationId;
+export interface MaturityLevel {
+  id: MaturityLevelId;
   label: string;
   color: string;
   percentageMin: number;          // inclusive
   percentageMaxExclusive: number; // exclusive (the next bucket starts here, or Infinity for top)
+  headline: string;
+  description: string;
 }
 
 export interface PillarScore {
   score: number;
-  max: 10;
+  max: number;
   percentage: number;
-}
-
-export interface FinancialImpact {
-  minLossPercent: number | null;
-  maxLossPercent: number | null;
-  minLossAmount: number | null;
-  maxLossAmount: number | null;
-  message: string;
 }
 
 export interface AssessmentResult {
   totalScore: number;
+  totalMax: number;
   totalPercentage: number;
-  classification: Classification;
+  level: MaturityLevel;
   pillarScores: Record<PillarId, PillarScore>;
-  financialImpact: FinancialImpact;
+  weakestPillars: PillarId[]; // up to 3, lowest percentage first
 }
