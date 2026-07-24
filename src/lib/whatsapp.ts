@@ -9,9 +9,9 @@ export function buildWhatsAppText(lead: Lead, result: AssessmentResult): string 
   return [
     `Olá, IAgentics! Acabei de fazer o diagnóstico do IA Spend Lab e quero falar com um especialista.`,
     ``,
-    `🏢 Empresa: ${lead.company}`,
-    `👤 ${lead.name} — ${lead.role}`,
-    `📊 Maturidade em IA: ${result.level.label} (${result.totalPercentage}%)`,
+    `Empresa: ${lead.company}`,
+    `${lead.name} — ${lead.role}`,
+    `Maturidade em IA: ${result.level.label} (${result.totalPercentage}%)`,
     ``,
     `Dimensões:`,
     ...pillarLines,

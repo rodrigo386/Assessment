@@ -1,4 +1,5 @@
 import type { Pillar, PillarScore } from '@/types/assessment';
+import { Icon } from '@/components/Icon';
 
 interface PillarDetailProps {
   pillar: Pillar;
@@ -18,7 +19,7 @@ export function PillarDetail({ pillar, score }: PillarDetailProps) {
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between text-sm">
         <div className="flex items-center gap-2 font-display font-semibold text-brand-ink">
-          <span className="text-lg">{pillar.icon}</span>
+          <Icon name={pillar.icon} className="h-4 w-4 text-brand-blue-deep" />
           <span>{pillar.shortName}</span>
         </div>
         <span className="font-mono text-xs text-brand-muted">

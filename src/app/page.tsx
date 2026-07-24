@@ -6,14 +6,15 @@ import { AppHeader } from '@/components/AppHeader';
 import { useAssessmentStore, TOTAL_ASSESSMENT_QUESTIONS } from '@/store/assessment-store';
 import { ASSESSMENT_DATA } from '@/data/assessment-data';
 import { SITE_CONFIG } from '@/data/site-config';
+import { Icon, type IconName } from '@/components/Icon';
 
-const PROBLEMS = [
-  { icon: '⚠️', title: 'IA sem controle', text: 'Áreas de negócio adotam IA por conta própria, fora do radar de TI e do compliance.' },
-  { icon: '🧩', title: 'Ferramentas que se multiplicam', text: 'Licenças e assinaturas duplicadas, contratadas sem critério nem visão de custo.' },
-  { icon: '🚫', title: 'Pilotos que não escalam', text: 'POCs que impressionam na demo, mas nunca chegam à operação.' },
-  { icon: '⏱️', title: 'TI sem braço para governar', text: 'O time de TI sustenta o core do negócio e governar IA nas áreas não cabe no backlog.' },
-  { icon: '🛡️', title: 'Risco de dados e compliance', text: 'Informação sensível circulando em ferramentas sem contrato nem política de uso.' },
-  { icon: '📉', title: 'Investimento sem ROI visível', text: 'Gasto crescente com IA, sem indicadores de adoção e retorno para reportar ao board.' },
+const PROBLEMS: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'alert-triangle', title: 'IA sem controle', text: 'Áreas de negócio adotam IA por conta própria, fora do radar de TI e do compliance.' },
+  { icon: 'layers', title: 'Ferramentas que se multiplicam', text: 'Licenças e assinaturas duplicadas, contratadas sem critério nem visão de custo.' },
+  { icon: 'ban', title: 'Pilotos que não escalam', text: 'POCs que impressionam na demo, mas nunca chegam à operação.' },
+  { icon: 'clock', title: 'TI sem braço para governar', text: 'O time de TI sustenta o core do negócio e governar IA nas áreas não cabe no backlog.' },
+  { icon: 'lock', title: 'Risco de dados e compliance', text: 'Informação sensível circulando em ferramentas sem contrato nem política de uso.' },
+  { icon: 'trending-down', title: 'Investimento sem ROI visível', text: 'Gasto crescente com IA, sem indicadores de adoção e retorno para reportar ao board.' },
 ];
 
 const JOURNEY = [
@@ -23,11 +24,11 @@ const JOURNEY = [
   { step: 4, title: 'AI First', text: 'Automação, mentoria, assistências e formação' },
 ];
 
-const DELIVERABLES = [
-  { icon: '🏆', title: 'Nível de maturidade', text: 'Sua posição entre Inicial, Emergente, Estruturado e Líder' },
-  { icon: '🎯', title: 'Radar em 6 dimensões', text: 'Visão gráfica de estratégia, dados, pessoas, ética, processos e valor' },
-  { icon: '💡', title: 'Recomendações práticas', text: 'Por onde começar, com base nas suas dimensões mais frágeis' },
-  { icon: '📄', title: 'Relatório em PDF', text: 'Documento do resultado pronto para compartilhar internamente' },
+const DELIVERABLES: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'award', title: 'Nível de maturidade', text: 'Sua posição entre Inicial, Emergente, Estruturado e Líder' },
+  { icon: 'target', title: 'Radar em 6 dimensões', text: 'Visão gráfica de estratégia, dados, pessoas, ética, processos e valor' },
+  { icon: 'lightbulb', title: 'Recomendações práticas', text: 'Por onde começar, com base nas suas dimensões mais frágeis' },
+  { icon: 'file-text', title: 'Relatório em PDF', text: 'Documento do resultado pronto para compartilhar internamente' },
 ];
 
 export default function HomePage() {
@@ -147,8 +148,8 @@ export default function HomePage() {
               key={p.title}
               className="glow-tile rounded-2xl border border-brand-border-cool bg-gradient-tile p-6 transition hover:-translate-y-1"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-sky text-lg">
-                {p.icon}
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-sky text-brand-blue-deep">
+                <Icon name={p.icon} />
               </span>
               <h3 className="mt-4 font-display text-lg font-bold text-brand-ink">{p.title}</h3>
               <p className="mt-1.5 text-sm text-brand-text">{p.text}</p>
@@ -204,7 +205,9 @@ export default function HomePage() {
               key={d.title}
               className="glow-tile rounded-2xl border border-brand-border-cool bg-brand-paper p-6"
             >
-              <span className="text-2xl">{d.icon}</span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-sky text-brand-blue-deep">
+                <Icon name={d.icon} />
+              </span>
               <h3 className="mt-3 font-display font-bold text-brand-ink">{d.title}</h3>
               <p className="mt-1.5 text-sm text-brand-text">{d.text}</p>
             </div>
@@ -219,8 +222,8 @@ export default function HomePage() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ASSESSMENT_DATA.map((p) => (
               <div key={p.id} className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-sky text-xl">
-                  {p.icon}
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-sky text-brand-blue-deep">
+                  <Icon name={p.icon} />
                 </span>
                 <div>
                   <p className="font-display text-sm font-semibold text-brand-ink">{p.shortName}</p>

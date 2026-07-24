@@ -29,7 +29,7 @@ export interface Pillar {
   number: 1 | 2 | 3 | 4 | 5 | 6;
   name: string;
   shortName: string;
-  icon: string;
+  icon: import('@/components/Icon').IconName;
   description: string;
   recommendation: string;
   questions: Question[];

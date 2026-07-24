@@ -9,6 +9,7 @@ import { MaturityBadge } from '@/components/MaturityBadge';
 import { PillarDetail } from '@/components/PillarDetail';
 import { LeadForm } from '@/components/LeadForm';
 import { CTASection } from '@/components/CTASection';
+import { Icon } from '@/components/Icon';
 import { useAssessmentStore } from '@/store/assessment-store';
 import { ASSESSMENT_DATA } from '@/data/assessment-data';
 import { computeResult } from '@/lib/calculations';
@@ -78,8 +79,10 @@ export default function ResultadoPage() {
       <div className="min-h-screen bg-gradient-sky">
         <AppHeader />
         <main className="mx-auto flex max-w-xl flex-col gap-8 px-4 py-12 sm:px-6">
-          <div className="flex flex-col gap-3 text-center">
-            <span className="text-4xl">🎉</span>
+          <div className="flex flex-col items-center gap-3 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-blue text-white">
+              <Icon name="check-circle" className="h-7 w-7" />
+            </span>
             <h1 className="font-display text-3xl font-extrabold text-brand-ink">
               Seu diagnóstico está pronto!
             </h1>
@@ -230,7 +233,7 @@ export default function ResultadoPage() {
                         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-blue text-xs font-bold text-white">
                           {i + 1}
                         </span>
-                        <span className="text-lg">{pillar.icon}</span>
+                        <Icon name={pillar.icon} className="h-4 w-4 text-brand-blue-deep" />
                         <span className="font-display text-sm font-semibold text-brand-ink">{pillar.shortName}</span>
                       </div>
                       <p className="mt-2 text-sm text-brand-text">{pillar.recommendation}</p>
