@@ -1,20 +1,18 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { AppHeader } from '@/components/AppHeader';
 import { MaturityBadge } from '@/components/MaturityBadge';
 import { PillarDetail } from '@/components/PillarDetail';
-import { LeadForm } from '@/components/LeadForm';
 import { CTASection } from '@/components/CTASection';
 import { Icon } from '@/components/Icon';
 import { useAssessmentStore } from '@/store/assessment-store';
 import { ASSESSMENT_DATA } from '@/data/assessment-data';
 import { computeResult } from '@/lib/calculations';
-import { saveLead } from '@/lib/leads';
-import type { Lead, MaturityLevelId } from '@/types/assessment';
+import type { MaturityLevelId } from '@/types/assessment';
 
 const RadarChart = dynamic(
   () => import('@/components/RadarChart').then((m) => m.RadarChart),
@@ -35,66 +33,27 @@ export default function ResultadoPage() {
   const lead = useAssessmentStore((s) => s.lead);
   const answers = useAssessmentStore((s) => s.answers);
   const isComplete = useAssessmentStore((s) => s.isComplete);
-  const setLead = useAssessmentStore((s) => s.setLead);
   const reset = useAssessmentStore((s) => s.reset);
-  const [submitting, setSubmitting] = useState(false);
 
+  // Cadastro é feito antes das perguntas; aqui só exibimos o resultado
   useEffect(() => {
     if (!isComplete) {
       router.replace('/');
+    } else if (!lead) {
+      router.replace('/cadastro');
     }
-  }, [isComplete, router]);
+  }, [isComplete, lead, router]);
 
   const result = useMemo(() => {
     if (!isComplete) return null;
     return computeResult(answers);
   }, [answers, isComplete]);
 
-  if (!result) {
+  if (!result || !lead) {
     return (
       <div className="min-h-screen bg-brand-cream">
         <AppHeader />
         <main className="mx-auto max-w-xl px-4 py-12 text-brand-muted">Carregando…</main>
-      </div>
-    );
-  }
-
-  // ── Gate de lead: o resultado só é liberado após os dados de contato ──
-  if (!lead) {
-    async function handleLeadSubmit(newLead: Lead) {
-      if (!result) return;
-      setSubmitting(true);
-      try {
-        await saveLead(newLead, result);
-      } catch (err) {
-        // A captura não pode bloquear a entrega do resultado
-        console.error('Falha ao registrar lead:', err);
-      } finally {
-        setLead(newLead);
-        setSubmitting(false);
-      }
-    }
-
-    return (
-      <div className="min-h-screen bg-gradient-sky">
-        <AppHeader />
-        <main className="mx-auto flex max-w-xl flex-col gap-8 px-4 py-12 sm:px-6">
-          <div className="flex flex-col items-center gap-3 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-blue text-white">
-              <Icon name="check-circle" className="h-7 w-7" />
-            </span>
-            <h1 className="font-display text-3xl font-extrabold text-brand-ink">
-              Seu diagnóstico está pronto!
-            </h1>
-            <p className="text-brand-text">
-              Preencha seus dados para desbloquear o resultado completo: nível de maturidade,
-              radar em 6 dimensões, recomendações práticas e relatório em PDF.
-            </p>
-          </div>
-          <div className="glow-tile rounded-2xl border border-brand-border-cool bg-brand-paper p-6">
-            <LeadForm onSubmit={handleLeadSubmit} submitting={submitting} />
-          </div>
-        </main>
       </div>
     );
   }
