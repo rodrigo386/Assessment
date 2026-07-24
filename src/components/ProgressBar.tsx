@@ -10,14 +10,14 @@ export function ProgressBar({ current, total, pillarName }: ProgressBarProps) {
     <div className="flex flex-col gap-2" role="group" aria-label="Progresso do diagnóstico">
       <div className="flex items-center justify-between text-xs text-brand-muted" aria-live="polite">
         <span>
-          Pergunta <strong className="text-white">{current}</strong> de {total}
+          Pergunta <strong className="text-brand-ink">{current}</strong> de {total}
           {pillarName && <span className="hidden sm:inline"> · {pillarName}</span>}
         </span>
-        <span>{Math.round(percent)}%</span>
+        <span className="font-semibold text-brand-blue-deep">{Math.round(percent)}%</span>
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-brand-border">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-brand-sky">
         <div
-          className="h-full bg-gradient-accent transition-all"
+          className="h-full rounded-full bg-gradient-brand transition-all"
           style={{ width: `${percent}%` }}
         />
       </div>

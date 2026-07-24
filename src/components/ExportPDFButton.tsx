@@ -31,7 +31,7 @@ export function ExportPDFButton({ lead }: ExportPDFButtonProps) {
         type="button"
         onClick={handleExport}
         disabled={isExporting}
-        className="inline-flex items-center gap-2 rounded-lg border border-brand-cyan px-5 py-3 text-sm font-semibold text-brand-cyan shadow-lg hover:bg-brand-cyan/10 disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 disabled:cursor-wait disabled:opacity-60"
       >
         <span>📄</span>
         {isExporting ? 'Gerando PDF…' : 'Baixar relatório PDF'}
