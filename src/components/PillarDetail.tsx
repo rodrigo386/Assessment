@@ -9,8 +9,8 @@ interface PillarDetailProps {
 function colorFor(percentage: number): string {
   if (percentage < 30) return '#ef4444';
   if (percentage < 55) return '#f59e0b';
-  if (percentage < 85) return '#2b93f5';
-  return '#7c3aed';
+  if (percentage < 85) return '#1463ff';
+  return '#7214ff';
 }
 
 export function PillarDetail({ pillar, score }: PillarDetailProps) {

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Inter, Space_Grotesk, Roboto_Mono } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -8,11 +8,18 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const poppins = Poppins({
+const grotesk = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-poppins',
+  weight: ['500', '600', '700'],
+  variable: '--font-grotesk',
+});
+
+const mono = Roboto_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['400', '500'],
+  variable: '--font-mono',
 });
 
 export const metadata: Metadata = {
@@ -23,10 +30,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="pt-BR" className={`${inter.variable} ${grotesk.variable} ${mono.variable}`}>
       <body className="min-h-screen bg-brand-cream text-brand-ink antialiased">
         <noscript>
-          <div style={{ padding: 20, background: '#0f5fe6', color: '#ffffff', textAlign: 'center' }}>
+          <div style={{ padding: 20, background: '#1463ff', color: '#ffffff', textAlign: 'center' }}>
             Este aplicativo requer JavaScript ativado para funcionar.
           </div>
         </noscript>

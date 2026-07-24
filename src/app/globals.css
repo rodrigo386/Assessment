@@ -1,37 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Identidade visual IAgentics Academy — tema claro: creme + azul elétrico com glow, degradê azul→roxo */
-  --color-brand-cream: #f3ede1;
-  --color-brand-cream-2: #efe8da;
+  /* Identidade "sleek" (referência Formcarry/Landingfolio):
+     branco + navy-índigo profundo, azul elétrico, acentos roxo/ciano,
+     pill buttons e sombras grandes e suaves. */
+  --color-brand-cream: #f7f9fc;      /* fundo geral (cloud) */
+  --color-brand-cream-2: #f3f5fb;
   --color-brand-paper: #ffffff;
-  --color-brand-sky: #e6f0fa;
-  --color-brand-blue: #2b93f5;
-  --color-brand-blue-deep: #0f5fe6;
-  --color-brand-blue-bright: #5ab0ff;
-  --color-brand-navy: #08183a;
-  --color-brand-navy-2: #0c2350;
-  --color-brand-ink: #0c1b33;
-  --color-brand-text: #26334a;
-  --color-brand-muted: #5f6b80;
-  --color-brand-border: #e7dfce;
-  --color-brand-border-cool: #dfe6f0;
-  --color-brand-purple: #7c3aed;
+  --color-brand-sky: #f0f5ff;
+  --color-brand-blue: #1463ff;
+  --color-brand-blue-deep: #005dff;
+  --color-brand-blue-bright: #21ddff;
+  --color-brand-navy: #0e0b3d;
+  --color-brand-navy-2: #171531;
+  --color-brand-ink: #0e0b3d;
+  --color-brand-text: #535479;
+  --color-brand-muted: #6c6f93;
+  --color-brand-border: #e9edf5;
+  --color-brand-border-cool: #e9edf5;
+  --color-brand-purple: #7214ff;
   --color-brand-danger: #ef4444;
-  --color-brand-warning: #f59e0b;
-  --color-brand-success: #10b981;
+  --color-brand-warning: #ffc933;
+  --color-brand-success: #52e282;
+  --color-brand-orange: #f87b45;
 
   /* Fonts — injected by next/font in layout.tsx */
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-mono), 'Roboto Mono', monospace;
 
   /* Background images */
-  --background-image-gradient-blue: linear-gradient(135deg, #2b93f5 0%, #0f5fe6 100%);
-  --background-image-gradient-brand: linear-gradient(120deg, #2b93f5 0%, #4f6ef7 55%, #7c3aed 100%);
-  --background-image-gradient-sky: linear-gradient(180deg, #eaf3fc 0%, #f3ede1 100%);
-  --background-image-gradient-tile: linear-gradient(160deg, #ffffff 0%, #f1f6fd 100%);
-  --background-image-gradient-deep: radial-gradient(ellipse 70% 60% at 80% 15%, rgba(43, 147, 245, 0.35), transparent 60%),
-    linear-gradient(160deg, #08183a 0%, #0c2350 55%, #060f28 100%);
+  --background-image-gradient-blue: linear-gradient(135deg, #1463ff 0%, #005dff 100%);
+  --background-image-gradient-brand: linear-gradient(120deg, #1463ff 0%, #7214ff 60%, #21ddff 100%);
+  --background-image-gradient-sky: linear-gradient(180deg, #f0f5ff 0%, #f7f9fc 100%);
+  --background-image-gradient-tile: linear-gradient(160deg, #ffffff 0%, #f7f9fc 100%);
+  --background-image-gradient-deep: radial-gradient(ellipse 80% 70% at 85% 10%, rgba(114, 20, 255, 0.35), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, rgba(20, 99, 255, 0.3), transparent 60%),
+    linear-gradient(160deg, #0e0b3d 0%, #171531 100%);
 
   /* Keyframes + named animations */
   --animate-fade-in: fadeIn 0.4s ease-out;
@@ -64,21 +69,28 @@ body {
 }
 
 *:focus-visible {
-  outline: 2px solid var(--color-brand-blue-deep);
+  outline: 2px solid var(--color-brand-blue);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Glow helpers — no tema claro, "glow" vira sombra azul suave (estética Academy) */
+/* Sombras estilo Formcarry — grandes, difusas e suaves */
 .glow-blue {
-  box-shadow: 0 18px 45px -14px rgba(15, 95, 230, 0.45);
+  box-shadow: 0 18px 40px -12px rgba(20, 99, 255, 0.45);
 }
 .glow-tile {
-  box-shadow: 0 10px 30px -12px rgba(15, 95, 230, 0.22);
+  box-shadow: 0 32px 64px -12px rgba(107, 110, 148, 0.16), 0 1px 2px rgba(113, 116, 152, 0.08);
 }
 .glow-tile-active {
-  box-shadow: 0 0 0 1px rgba(43, 147, 245, 0.55), 0 16px 40px -12px rgba(43, 147, 245, 0.5);
+  box-shadow: 0 0 0 1.5px rgba(20, 99, 255, 0.6), 0 32px 64px -12px rgba(20, 99, 255, 0.28);
 }
+.glow-purple {
+  box-shadow: 0 96px 164px -48px rgba(65, 0, 163, 0.35);
+}
+
+/* Destaque de palavra no headline (estilo formcarry) */
+.hl-blue { color: var(--color-brand-blue); }
+.hl-purple { color: var(--color-brand-purple); }
 
 /* PDF export mode — aplicado via JS no <body> antes da captura do html2canvas.
    Mantém o tema claro — só esconde elementos não imprimíveis e congela animações. */

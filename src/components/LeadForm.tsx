@@ -118,7 +118,7 @@ export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f5fe6]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#1463ff]"
         />
         <span>
           Autorizo a IAgentics a entrar em contato sobre o resultado deste diagnóstico e conteúdos
