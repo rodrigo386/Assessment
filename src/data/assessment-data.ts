@@ -52,7 +52,7 @@ export const MATURITY_LEVELS: Record<MaturityLevelId, MaturityLevel> = {
   estruturado: {
     id: 'estruturado',
     label: 'ESTRUTURADO',
-    color: '#00aeef',
+    color: '#1463ff',
     percentageMin: 55,
     percentageMaxExclusive: 85,
     headline: 'A IA é uma prioridade com método',
@@ -63,7 +63,7 @@ export const MATURITY_LEVELS: Record<MaturityLevelId, MaturityLevel> = {
   lider: {
     id: 'lider',
     label: 'LÍDER',
-    color: '#a855f7',
+    color: '#7214ff',
     percentageMin: 85,
     percentageMaxExclusive: Infinity,
     headline: 'Cultura AI First em ação',

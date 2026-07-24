@@ -168,7 +168,7 @@ export default function ResultadoPage() {
                       <div
                         className="h-1.5 rounded-full"
                         style={{
-                          backgroundColor: i < stage ? '#2b93f5' : 'rgba(255,255,255,0.15)',
+                          backgroundColor: i < stage ? '#1463ff' : 'rgba(255,255,255,0.15)',
                         }}
                       />
                       <span

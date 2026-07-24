@@ -27,17 +27,17 @@ export function RadarChart({ pillarScores }: RadarChartProps) {
     <div className="h-[320px] w-full sm:h-[400px]">
       <ResponsiveContainer width="100%" height="100%">
         <RechartsRadar data={data} outerRadius="70%">
-          <PolarGrid stroke="#d5dcea" />
+          <PolarGrid stroke="#e9edf5" />
           <PolarAngleAxis
             dataKey="pillar"
-            tick={{ fill: '#0c1b33', fontSize: 11 }}
+            tick={{ fill: '#0e0b3d', fontSize: 11 }}
             tickLine={false}
           />
           <PolarRadiusAxis
             angle={90}
             domain={[0, 100]}
-            tick={{ fill: '#8b95a7', fontSize: 10 }}
-            stroke="#d5dcea"
+            tick={{ fill: '#6c6f93', fontSize: 10 }}
+            stroke="#e9edf5"
           />
           <Radar
             name="AI First"
@@ -51,13 +51,13 @@ export function RadarChart({ pillarScores }: RadarChartProps) {
           <Radar
             name="Sua empresa"
             dataKey="atual"
-            stroke="#0f5fe6"
-            fill="#2b93f5"
+            stroke="#005dff"
+            fill="#1463ff"
             fillOpacity={0.45}
             strokeWidth={2}
           />
           <Legend
-            wrapperStyle={{ color: '#26334a', fontSize: 12, paddingTop: 8 }}
+            wrapperStyle={{ color: '#535479', fontSize: 12, paddingTop: 8 }}
             iconType="circle"
           />
         </RechartsRadar>

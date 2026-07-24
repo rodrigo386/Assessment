@@ -31,7 +31,7 @@ export async function exportResultsPDF(lead: Lead): Promise<void> {
   try {
     const canvas = await html2canvas(container, {
       scale: 2,
-      backgroundColor: '#f3ede1', // cream — matches the light app theme
+      backgroundColor: '#f7f9fc', // cloud — matches the light app theme
       useCORS: true,
     });
 
@@ -58,14 +58,14 @@ export async function exportResultsPDF(lead: Lead): Promise<void> {
     const imgData = canvas.toDataURL('image/png');
 
     // Fill the PDF background with the cream theme color
-    pdf.setFillColor(243, 237, 225); // #f3ede1
+    pdf.setFillColor(247, 249, 252); // #f7f9fc
     pdf.rect(0, 0, pageWidth, pageHeight, 'F');
 
     pdf.addImage(imgData, 'PNG', xOffset, margin, imgWidth, imgHeight);
 
     // Footer — dark text on light background
     pdf.setFontSize(7);
-    pdf.setTextColor(95, 107, 128); // brand-muted
+    pdf.setTextColor(108, 111, 147); // brand-muted
     pdf.text(
       `Diagnóstico IA Spend Lab — gerado por ${SITE_CONFIG.companyName} | www.iagentics.com.br`,
       pageWidth / 2,
