@@ -97,7 +97,7 @@ export default function DiagnosticoPage() {
 
   if (!currentQuestion || !pillar || isComplete) {
     return (
-      <div className="min-h-screen bg-brand-dark">
+      <div className="min-h-screen bg-brand-cream">
         <AppHeader />
         <main className="mx-auto max-w-xl px-4 py-12 text-brand-muted">Carregando…</main>
       </div>
@@ -105,7 +105,7 @@ export default function DiagnosticoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-dark">
+    <div className="min-h-screen bg-brand-cream">
       <AppHeader />
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8 sm:px-6">
         <ProgressBar
@@ -124,7 +124,7 @@ export default function DiagnosticoPage() {
             className="flex flex-col gap-6"
           >
             <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-brand-cyan">
+              <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-brand-blue-deep">
                 <span className="text-lg">{pillar.icon}</span>
                 <span>
                   Dimensão {pillar.number} · {pillar.name}
@@ -134,7 +134,7 @@ export default function DiagnosticoPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <h2 className="text-xl font-bold leading-snug text-white sm:text-2xl">
+              <h2 className="font-display text-xl font-extrabold leading-snug text-brand-ink sm:text-2xl">
                 {currentQuestion.text}
               </h2>
               {currentQuestion.hint && (

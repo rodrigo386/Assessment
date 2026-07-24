@@ -17,7 +17,7 @@ import type { Lead, MaturityLevelId } from '@/types/assessment';
 
 const RadarChart = dynamic(
   () => import('@/components/RadarChart').then((m) => m.RadarChart),
-  { ssr: false, loading: () => <div className="h-[320px] w-full animate-pulse rounded-xl bg-brand-surface" /> },
+  { ssr: false, loading: () => <div className="h-[320px] w-full animate-pulse rounded-xl bg-brand-sky" /> },
 );
 
 const JOURNEY_STAGE: Record<MaturityLevelId, number> = {
@@ -51,7 +51,7 @@ export default function ResultadoPage() {
 
   if (!result) {
     return (
-      <div className="min-h-screen bg-brand-dark">
+      <div className="min-h-screen bg-brand-cream">
         <AppHeader />
         <main className="mx-auto max-w-xl px-4 py-12 text-brand-muted">Carregando…</main>
       </div>
@@ -75,20 +75,20 @@ export default function ResultadoPage() {
     }
 
     return (
-      <div className="min-h-screen bg-brand-dark bg-radial-cyan">
+      <div className="min-h-screen bg-gradient-sky">
         <AppHeader />
         <main className="mx-auto flex max-w-xl flex-col gap-8 px-4 py-12 sm:px-6">
           <div className="flex flex-col gap-3 text-center">
             <span className="text-4xl">🎉</span>
-            <h1 className="font-display text-3xl font-bold text-white">
+            <h1 className="font-display text-3xl font-extrabold text-brand-ink">
               Seu diagnóstico está pronto!
             </h1>
-            <p className="text-brand-muted">
+            <p className="text-brand-text">
               Preencha seus dados para desbloquear o resultado completo: nível de maturidade,
               radar em 6 dimensões, recomendações práticas e relatório em PDF.
             </p>
           </div>
-          <div className="rounded-xl border border-brand-border bg-brand-surface p-6">
+          <div className="glow-tile rounded-2xl border border-brand-border-cool bg-brand-paper p-6">
             <LeadForm onSubmit={handleLeadSubmit} submitting={submitting} />
           </div>
         </main>
@@ -113,13 +113,13 @@ export default function ResultadoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-dark">
+    <div className="min-h-screen bg-brand-cream">
       <AppHeader
         right={
           <button
             type="button"
             onClick={handleNewAssessment}
-            className="no-print rounded-md border border-brand-border px-3 py-1.5 text-xs text-brand-muted hover:bg-brand-surface"
+            className="no-print rounded-full border border-brand-border-cool px-3 py-1.5 text-xs text-brand-muted hover:bg-brand-sky"
           >
             + Novo diagnóstico
           </button>
@@ -132,31 +132,31 @@ export default function ResultadoPage() {
             <motion.div
               data-card
               {...fadeIn(0)}
-              className="rounded-xl border border-brand-cyan/40 bg-gradient-card p-6"
+              className="glow-tile overflow-hidden rounded-2xl bg-gradient-deep p-6 sm:p-8"
             >
-              <div className="flex flex-col gap-1 text-xs text-brand-muted sm:flex-row sm:gap-3">
+              <div className="flex flex-col gap-1 text-xs text-slate-400 sm:flex-row sm:gap-3">
                 <span>
                   Diagnóstico de Maturidade em IA ·{' '}
-                  <strong className="text-brand-text">{lead.company}</strong>
+                  <strong className="text-slate-200">{lead.company}</strong>
                 </span>
                 <span>· {firstName} ({lead.role})</span>
               </div>
               <div className="mt-3 flex flex-wrap items-baseline gap-4">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-5xl font-bold text-white">{result.totalScore}</span>
-                  <span className="text-xl text-brand-muted">/{result.totalMax}</span>
+                  <span className="font-display text-5xl font-extrabold text-white">{result.totalScore}</span>
+                  <span className="text-xl text-slate-400">/{result.totalMax}</span>
                 </div>
-                <div className="text-2xl font-semibold text-brand-cyan">
+                <div className="font-display text-2xl font-bold text-brand-blue-bright">
                   {result.totalPercentage}%
                 </div>
                 <MaturityBadge level={result.level} large />
               </div>
-              <h2 className="mt-4 text-lg font-bold text-white">{result.level.headline}</h2>
-              <p className="mt-1 max-w-3xl text-sm text-brand-muted">{result.level.description}</p>
+              <h2 className="mt-4 font-display text-lg font-bold text-white">{result.level.headline}</h2>
+              <p className="mt-1 max-w-3xl text-sm text-slate-300">{result.level.description}</p>
 
               {/* Posição na jornada */}
               <div className="mt-5 flex flex-col gap-2">
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-brand-muted">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
                   Sua posição na jornada até o AI First
                 </span>
                 <div className="flex items-center gap-1">
@@ -165,12 +165,12 @@ export default function ResultadoPage() {
                       <div
                         className="h-1.5 rounded-full"
                         style={{
-                          backgroundColor: i < stage ? '#00aeef' : '#1c2c52',
+                          backgroundColor: i < stage ? '#2b93f5' : 'rgba(255,255,255,0.15)',
                         }}
                       />
                       <span
                         className={`hidden text-[10px] sm:block ${
-                          i === stage - 1 ? 'font-semibold text-brand-cyan' : 'text-brand-muted'
+                          i === stage - 1 ? 'font-semibold text-brand-blue-bright' : 'text-slate-400'
                         }`}
                       >
                         {i + 1}. {label}
@@ -185,9 +185,9 @@ export default function ResultadoPage() {
               <motion.div
                 data-card
                 {...fadeIn(0.1)}
-                className="rounded-xl border border-brand-border bg-brand-surface p-5"
+                className="glow-tile rounded-2xl border border-brand-border-cool bg-brand-paper p-5"
               >
-                <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand-muted">
+                <h3 className="mb-3 font-display text-xs font-semibold uppercase tracking-widest text-brand-muted">
                   Visão por dimensão
                 </h3>
                 <RadarChart pillarScores={result.pillarScores} />
@@ -196,9 +196,9 @@ export default function ResultadoPage() {
               <motion.div
                 data-card
                 {...fadeIn(0.2)}
-                className="flex flex-col gap-5 rounded-xl border border-brand-border bg-brand-surface p-5"
+                className="glow-tile flex flex-col gap-5 rounded-2xl border border-brand-border-cool bg-brand-paper p-5"
               >
-                <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-muted">
+                <h3 className="font-display text-xs font-semibold uppercase tracking-widest text-brand-muted">
                   Detalhamento por dimensão
                 </h3>
                 {ASSESSMENT_DATA.map((pillar) => (
@@ -213,27 +213,27 @@ export default function ResultadoPage() {
             <motion.div
               data-card
               {...fadeIn(0.3)}
-              className="rounded-xl border border-brand-border bg-brand-surface p-6"
+              className="glow-tile rounded-2xl border border-brand-border-cool bg-brand-paper p-6"
             >
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-brand-muted">
+              <h3 className="font-display text-xs font-semibold uppercase tracking-widest text-brand-muted">
                 Por onde começar
               </h3>
-              <p className="mt-1 text-sm text-brand-muted">
+              <p className="mt-1 text-sm text-brand-text">
                 Recomendações com base nas suas dimensões com maior espaço de evolução:
               </p>
               <div className="mt-4 grid gap-4 lg:grid-cols-3">
                 {result.weakestPillars.map((id, i) => {
                   const pillar = ASSESSMENT_DATA.find((p) => p.id === id)!;
                   return (
-                    <div key={id} className="rounded-lg border border-brand-border bg-brand-surface-2 p-4">
+                    <div key={id} className="rounded-xl border border-brand-border-cool bg-gradient-tile p-4">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-cyan/20 text-xs font-bold text-brand-cyan">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-blue text-xs font-bold text-white">
                           {i + 1}
                         </span>
                         <span className="text-lg">{pillar.icon}</span>
-                        <span className="text-sm font-semibold text-white">{pillar.shortName}</span>
+                        <span className="font-display text-sm font-semibold text-brand-ink">{pillar.shortName}</span>
                       </div>
-                      <p className="mt-2 text-sm text-brand-muted">{pillar.recommendation}</p>
+                      <p className="mt-2 text-sm text-brand-text">{pillar.recommendation}</p>
                     </div>
                   );
                 })}

@@ -1,34 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  /* Identidade visual IAgentics — azul-marinho profundo + ciano + gradiente azul→roxo→laranja */
-  --color-brand-cyan: #00aeef;
-  --color-brand-cyan-light: #4cc9f0;
-  --color-brand-cyan-dark: #0284c7;
-  --color-brand-navy: #002060;
-  --color-brand-dark: #050b1e;
-  --color-brand-surface: #0b1631;
-  --color-brand-surface-2: #101f42;
-  --color-brand-border: #1c2c52;
-  --color-brand-text: #e5e9f2;
-  --color-brand-muted: #8b9bbd;
+  /* Identidade visual IAgentics Academy — tema claro: creme + azul elétrico com glow, degradê azul→roxo */
+  --color-brand-cream: #f3ede1;
+  --color-brand-cream-2: #efe8da;
+  --color-brand-paper: #ffffff;
+  --color-brand-sky: #e6f0fa;
+  --color-brand-blue: #2b93f5;
+  --color-brand-blue-deep: #0f5fe6;
+  --color-brand-blue-bright: #5ab0ff;
+  --color-brand-navy: #08183a;
+  --color-brand-navy-2: #0c2350;
+  --color-brand-ink: #0c1b33;
+  --color-brand-text: #26334a;
+  --color-brand-muted: #5f6b80;
+  --color-brand-border: #e7dfce;
+  --color-brand-border-cool: #dfe6f0;
+  --color-brand-purple: #7c3aed;
   --color-brand-danger: #ef4444;
   --color-brand-warning: #f59e0b;
   --color-brand-success: #10b981;
-  --color-brand-purple: #a855f7;
-  --color-brand-orange: #f97316;
 
   /* Fonts — injected by next/font in layout.tsx */
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-condensed), var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
 
-  /* Background images — available as bg-* utilities */
-  --background-image-gradient-hero: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(0, 174, 239, 0.18), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(168, 85, 247, 0.14), transparent 60%),
-    linear-gradient(160deg, #050b1e 0%, #0a1430 50%, #050b1e 100%);
-  --background-image-gradient-card: linear-gradient(135deg, rgba(0, 174, 239, 0.12) 0%, rgba(11, 22, 49, 0.6) 100%);
-  --background-image-gradient-accent: linear-gradient(90deg, #2563eb 0%, #a855f7 55%, #f97316 100%);
-  --background-image-radial-cyan: radial-gradient(ellipse at top, rgba(0, 174, 239, 0.15), transparent 50%);
+  /* Background images */
+  --background-image-gradient-blue: linear-gradient(135deg, #2b93f5 0%, #0f5fe6 100%);
+  --background-image-gradient-brand: linear-gradient(120deg, #2b93f5 0%, #4f6ef7 55%, #7c3aed 100%);
+  --background-image-gradient-sky: linear-gradient(180deg, #eaf3fc 0%, #f3ede1 100%);
+  --background-image-gradient-tile: linear-gradient(160deg, #ffffff 0%, #f1f6fd 100%);
+  --background-image-gradient-deep: radial-gradient(ellipse 70% 60% at 80% 15%, rgba(43, 147, 245, 0.35), transparent 60%),
+    linear-gradient(160deg, #08183a 0%, #0c2350 55%, #060f28 100%);
 
   /* Keyframes + named animations */
   --animate-fade-in: fadeIn 0.4s ease-out;
@@ -46,12 +49,12 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html, body {
-  background-color: var(--color-brand-dark);
-  color: var(--color-brand-text);
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-ink);
   min-height: 100%;
 }
 
@@ -61,13 +64,24 @@ body {
 }
 
 *:focus-visible {
-  outline: 2px solid var(--color-brand-cyan);
+  outline: 2px solid var(--color-brand-blue-deep);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* PDF export mode — applied via JS on <body> before html2canvas capture.
-   Keep the dark theme intact — only hide non-printable elements and freeze animations. */
+/* Glow helpers — no tema claro, "glow" vira sombra azul suave (estética Academy) */
+.glow-blue {
+  box-shadow: 0 18px 45px -14px rgba(15, 95, 230, 0.45);
+}
+.glow-tile {
+  box-shadow: 0 10px 30px -12px rgba(15, 95, 230, 0.22);
+}
+.glow-tile-active {
+  box-shadow: 0 0 0 1px rgba(43, 147, 245, 0.55), 0 16px 40px -12px rgba(43, 147, 245, 0.5);
+}
+
+/* PDF export mode — aplicado via JS no <body> antes da captura do html2canvas.
+   Mantém o tema claro — só esconde elementos não imprimíveis e congela animações. */
 body.pdf-export .no-print {
   display: none !important;
 }

@@ -52,127 +52,138 @@ export default function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-brand-dark">
+    <div className="relative min-h-screen bg-brand-cream">
       <AppHeader />
 
-      {/* Hero */}
-      <section className="bg-gradient-hero">
-        <div className="mx-auto flex max-w-4xl flex-col items-start gap-6 px-4 py-16 sm:px-6 sm:py-24">
-          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-cyan">
-            Diagnóstico gratuito · IA Spend Lab
-          </span>
-          <h1 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
-            Menos experimentos soltos.
-            <br />
-            Mais IA gerando{' '}
-            <span className="bg-gradient-accent bg-clip-text text-transparent">resultado real</span>{' '}
-            para o negócio.
-          </h1>
-          <div className="h-1 w-16 rounded-full bg-gradient-accent" />
-          <p className="max-w-2xl text-lg text-brand-muted">
-            Descubra em minutos o nível de maturidade em IA da sua empresa — baseado nos modelos de
-            Gartner, Microsoft, IBM, FGV e ANIA — e receba um plano visual de por onde começar.
-          </p>
+      {/* Hero — metáfora do iceberg: o que você vê vs. onde a IA pode te levar */}
+      <section className="relative overflow-hidden">
+        {/* topo claro */}
+        <div className="bg-gradient-sky">
+          <div className="mx-auto max-w-4xl px-4 pt-16 text-center sm:px-6 sm:pt-20">
+            <span className="inline-block rounded-full border border-brand-blue/30 bg-brand-paper/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-blue-deep">
+              Diagnóstico gratuito
+            </span>
+            <p className="mt-6 font-display text-sm font-semibold uppercase tracking-[0.25em] text-brand-muted">
+              O que você vê hoje
+            </p>
+            <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.05] text-brand-ink sm:text-6xl">
+              Uso solto de IA,
+              <br />
+              sem método nem retorno.
+            </h1>
+          </div>
+        </div>
 
-          {hasCompleted && (
-            <div className="w-full rounded-lg border border-brand-cyan/40 bg-brand-cyan/10 p-4">
-              <p className="text-sm text-white">Você já tem um diagnóstico completo.</p>
-              <div className="mt-3 flex flex-wrap gap-2">
+        {/* faixa profunda — "onde a IA pode te levar" */}
+        <div className="bg-gradient-deep">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-7 px-4 py-16 text-center sm:px-6 sm:py-20">
+            <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-brand-blue-bright">
+              Onde a IA pode te levar
+            </p>
+            <h2 className="font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-6xl">
+              IA gerando{' '}
+              <span className="bg-gradient-brand bg-clip-text text-transparent">resultado real</span>
+              <br />
+              para o negócio.
+            </h2>
+            <p className="max-w-2xl text-lg text-slate-300">
+              Descubra em minutos o nível de maturidade em IA da sua empresa — baseado nos modelos de
+              Gartner, Microsoft, IBM, FGV e ANIA — e receba um plano visual de por onde começar.
+            </p>
+
+            {hasCompleted ? (
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => router.push('/resultado')}
-                  className="rounded-md bg-brand-cyan px-4 py-2 text-sm font-semibold text-brand-dark hover:bg-brand-cyan-light"
+                  className="glow-blue rounded-full bg-brand-blue px-7 py-4 text-base font-semibold text-white transition hover:bg-brand-blue-deep"
                 >
                   Ver meu resultado
                 </button>
                 <button
                   type="button"
                   onClick={handleStart}
-                  className="rounded-md border border-brand-border px-4 py-2 text-sm text-brand-text hover:bg-brand-surface"
+                  className="rounded-full border border-white/25 px-6 py-4 text-sm font-medium text-white hover:bg-white/10"
                 >
                   Refazer diagnóstico
                 </button>
               </div>
-            </div>
-          )}
+            ) : (
+              <div className="flex flex-col items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleStart}
+                  className="glow-blue rounded-full bg-brand-blue px-8 py-4 text-base font-semibold text-white transition hover:bg-brand-blue-deep"
+                >
+                  {hasInProgress ? 'Continuar meu diagnóstico →' : 'Fazer o diagnóstico gratuito →'}
+                </button>
+                <span className="text-sm text-slate-400">
+                  {TOTAL_ASSESSMENT_QUESTIONS} perguntas · ~7 minutos · resultado imediato
+                </span>
+              </div>
+            )}
 
-          {hasInProgress && (
-            <button
-              type="button"
-              onClick={() => router.push('/diagnostico')}
-              className="w-full rounded-lg border border-brand-cyan/40 bg-brand-cyan/10 p-4 text-left text-sm text-white hover:bg-brand-cyan/20"
-            >
-              ⏵ Retomar diagnóstico em andamento ({Object.keys(answers).length} de{' '}
-              {TOTAL_ASSESSMENT_QUESTIONS} respondidas)
-            </button>
-          )}
-
-          {!hasCompleted && (
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                onClick={handleStart}
-                className="rounded-lg bg-brand-cyan px-8 py-4 text-base font-semibold text-brand-dark shadow-lg shadow-brand-cyan/20 transition hover:bg-brand-cyan-light"
-              >
-                {hasInProgress ? 'Começar de novo →' : 'Fazer o diagnóstico gratuito →'}
-              </button>
-              <span className="text-sm text-brand-muted">
-                {TOTAL_ASSESSMENT_QUESTIONS} perguntas · ~7 minutos · resultado imediato
+            {hasInProgress && !hasCompleted && (
+              <span className="text-xs text-brand-blue-bright">
+                Você tem um diagnóstico em andamento ({Object.keys(answers).length} de{' '}
+                {TOTAL_ASSESSMENT_QUESTIONS} respondidas)
               </span>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
 
       {/* O problema */}
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-cyan">
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
+        <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-brand-blue-deep">
           O problema
         </span>
-        <h2 className="mt-2 font-display text-3xl font-bold text-white">
+        <h2 className="mt-2 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
           A IA já entrou na sua empresa. A pergunta é: com ou sem controle?
         </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROBLEMS.map((p) => (
             <div
               key={p.title}
-              className="rounded-xl border border-brand-border bg-brand-surface p-5 transition hover:border-brand-cyan/50"
+              className="glow-tile rounded-2xl border border-brand-border-cool bg-gradient-tile p-6 transition hover:-translate-y-1"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-cyan/15 text-lg">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-sky text-lg">
                 {p.icon}
               </span>
-              <h3 className="mt-3 font-semibold text-white">{p.title}</h3>
-              <p className="mt-1 text-sm text-brand-muted">{p.text}</p>
+              <h3 className="mt-4 font-display text-lg font-bold text-brand-ink">{p.title}</h3>
+              <p className="mt-1.5 text-sm text-brand-text">{p.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* A jornada */}
-      <section className="border-y border-brand-border bg-brand-surface/40">
-        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-cyan">
+      {/* A jornada — caminho luminoso até o AI First */}
+      <section className="border-y border-brand-border bg-gradient-sky">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
+          <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-brand-blue-deep">
             Contexto
           </span>
-          <h2 className="mt-2 font-display text-3xl font-bold text-white">
+          <h2 className="mt-2 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
             IA é uma etapa da jornada digital — não um atalho.
           </h2>
-          <p className="mt-3 max-w-2xl text-brand-muted">
-            O diagnóstico identifica onde sua empresa está nessa jornada e o IA Spend Lab conduz
-            cada área até o <strong className="text-brand-cyan">AI First</strong> com segurança e
+          <p className="mt-3 max-w-2xl text-brand-text">
+            O diagnóstico identifica onde sua empresa está nessa jornada e o IA Spend Lab conduz cada
+            área até o <strong className="text-brand-blue-deep">AI First</strong> com segurança e
             governança.
           </p>
-          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {/* linha do caminho */}
+            <div
+              className="pointer-events-none absolute left-0 right-0 top-6 hidden h-1 rounded-full bg-gradient-brand opacity-60 lg:block"
+              aria-hidden
+            />
             {JOURNEY.map((j) => (
-              <li key={j.step} className="flex flex-col gap-2">
-                <span
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white"
-                  style={{ backgroundColor: `rgba(0, 174, 239, ${0.35 + j.step * 0.16})` }}
-                >
+              <li key={j.step} className="relative flex flex-col gap-2">
+                <span className="glow-tile flex h-12 w-12 items-center justify-center rounded-full bg-gradient-blue font-display text-lg font-bold text-white">
                   {j.step}
                 </span>
-                <h3 className="font-semibold italic text-white">{j.title}</h3>
-                <p className="text-sm text-brand-muted">{j.text}</p>
+                <h3 className="mt-1 font-display font-bold text-brand-ink">{j.title}</h3>
+                <p className="text-sm text-brand-text">{j.text}</p>
               </li>
             ))}
           </ol>
@@ -180,70 +191,89 @@ export default function HomePage() {
       </section>
 
       {/* O que você recebe */}
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-cyan">
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
+        <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-brand-blue-deep">
           O que você recebe
         </span>
-        <h2 className="mt-2 font-display text-3xl font-bold text-white">
+        <h2 className="mt-2 font-display text-3xl font-extrabold text-brand-ink sm:text-4xl">
           Um diagnóstico concreto, não só uma pontuação
         </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {DELIVERABLES.map((d) => (
-            <div key={d.title} className="rounded-xl border border-brand-border bg-brand-surface p-5">
+            <div
+              key={d.title}
+              className="glow-tile rounded-2xl border border-brand-border-cool bg-brand-paper p-6"
+            >
               <span className="text-2xl">{d.icon}</span>
-              <h3 className="mt-2 font-semibold text-white">{d.title}</h3>
-              <p className="mt-1 text-sm text-brand-muted">{d.text}</p>
+              <h3 className="mt-3 font-display font-bold text-brand-ink">{d.title}</h3>
+              <p className="mt-1.5 text-sm text-brand-text">{d.text}</p>
             </div>
           ))}
         </div>
 
         {/* As 6 dimensões */}
-        <div className="mt-12 rounded-xl border border-brand-border bg-gradient-card p-6">
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-brand-muted">
+        <div className="mt-14 rounded-2xl border border-brand-border-cool bg-gradient-tile p-6 sm:p-8">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-brand-muted">
             As 6 dimensões avaliadas
           </h3>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ASSESSMENT_DATA.map((p) => (
               <div key={p.id} className="flex items-center gap-3">
-                <span className="text-xl">{p.icon}</span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-sky text-xl">
+                  {p.icon}
+                </span>
                 <div>
-                  <p className="text-sm font-medium text-white">{p.shortName}</p>
+                  <p className="font-display text-sm font-semibold text-brand-ink">{p.shortName}</p>
                   <p className="text-xs text-brand-muted">{p.description}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* CTA final */}
-        {!hasCompleted && (
-          <div className="mt-12 flex flex-col items-center gap-4 rounded-xl border border-brand-cyan/40 bg-gradient-hero p-10 text-center">
-            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Da experimentação ao impacto, com segurança e velocidade.
+      {/* CTA final — faixa profunda estilo "caminho" */}
+      {!hasCompleted && (
+        <section className="px-4 pb-16 sm:px-6">
+          <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 overflow-hidden rounded-3xl bg-gradient-deep p-10 text-center sm:p-14">
+            <h2 className="font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+              Se você ainda não tem um caminho,
+              <br />
+              o diagnóstico é o primeiro passo.
             </h2>
+            <p className="max-w-xl text-slate-300">
+              Da experimentação ao impacto, com segurança e velocidade.
+            </p>
             <button
               type="button"
               onClick={handleStart}
-              className="rounded-lg bg-brand-cyan px-8 py-4 text-base font-semibold text-brand-dark shadow-lg shadow-brand-cyan/20 transition hover:bg-brand-cyan-light"
+              className="glow-blue rounded-full bg-brand-blue px-8 py-4 text-base font-semibold text-white transition hover:bg-brand-blue-deep"
             >
               Começar meu diagnóstico →
             </button>
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {/* Footer */}
-      <footer className="border-t border-brand-border">
+      <footer className="border-t border-brand-border bg-brand-cream-2">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-brand-muted sm:flex-row sm:px-6">
           <a
             href={SITE_CONFIG.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-brand-cyan"
+            className="hover:text-brand-blue-deep"
           >
-            📷 iagentics | seu parceiro de automação
+            @iagentics · seu parceiro de automação
           </a>
-          <span>{SITE_CONFIG.tagline}</span>
+          <a
+            href={SITE_CONFIG.siteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-brand-blue-deep"
+          >
+            www.iagentics.com.br
+          </a>
         </div>
       </footer>
     </div>

@@ -13,7 +13,7 @@ export function WizardNav({ canGoBack, canGoForward, isLastQuestion, onBack, onN
         type="button"
         onClick={onBack}
         disabled={!canGoBack}
-        className="rounded-lg border border-brand-border px-5 py-3 text-sm font-medium text-brand-text hover:bg-brand-surface disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded-full border border-brand-border-cool px-5 py-3 text-sm font-medium text-brand-text hover:bg-brand-sky disabled:cursor-not-allowed disabled:opacity-40"
       >
         ← Voltar
       </button>
@@ -21,7 +21,7 @@ export function WizardNav({ canGoBack, canGoForward, isLastQuestion, onBack, onN
         type="button"
         onClick={onNext}
         disabled={!canGoForward}
-        className="rounded-lg bg-brand-cyan px-6 py-3 text-sm font-semibold text-brand-dark hover:bg-brand-cyan-light disabled:cursor-not-allowed disabled:bg-brand-border disabled:text-brand-muted"
+        className="rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-blue-deep disabled:cursor-not-allowed disabled:bg-brand-border-cool disabled:text-brand-muted"
       >
         {isLastQuestion ? 'Ver meu resultado →' : 'Próxima →'}
       </button>

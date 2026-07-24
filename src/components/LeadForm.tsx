@@ -9,7 +9,7 @@ interface LeadFormProps {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-brand-border bg-brand-surface px-4 py-3 text-base text-white placeholder:text-brand-muted focus:border-brand-cyan focus:outline-none';
+  'w-full rounded-xl border border-brand-border-cool bg-brand-paper px-4 py-3 text-base text-brand-ink placeholder:text-brand-muted focus:border-brand-blue focus:outline-none';
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
@@ -45,7 +45,7 @@ export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <label htmlFor="lead-name" className="text-sm font-medium text-brand-text">
+        <label htmlFor="lead-name" className="text-sm font-medium text-brand-ink">
           Nome completo *
         </label>
         <input
@@ -62,7 +62,7 @@ export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="lead-email" className="text-sm font-medium text-brand-text">
+        <label htmlFor="lead-email" className="text-sm font-medium text-brand-ink">
           E-mail corporativo *
         </label>
         <input
@@ -79,7 +79,7 @@ export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="lead-company" className="text-sm font-medium text-brand-text">
+          <label htmlFor="lead-company" className="text-sm font-medium text-brand-ink">
             Empresa *
           </label>
           <input
@@ -96,7 +96,7 @@ export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="lead-role" className="text-sm font-medium text-brand-text">
+          <label htmlFor="lead-role" className="text-sm font-medium text-brand-ink">
             Cargo *
           </label>
           <input
@@ -113,23 +113,23 @@ export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
         </div>
       </div>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-brand-border bg-brand-surface/60 p-3 text-xs text-brand-muted">
+      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-border-cool bg-brand-sky/50 p-3 text-xs text-brand-text">
         <input
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#00aeef]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f5fe6]"
         />
         <span>
-          Autorizo a IAgentics a entrar em contato sobre o resultado deste diagnóstico e
-          conteúdos relacionados ao IA Spend Lab, conforme a LGPD. *
+          Autorizo a IAgentics a entrar em contato sobre o resultado deste diagnóstico e conteúdos
+          relacionados ao IA Spend Lab, conforme a LGPD. *
         </span>
       </label>
 
       <button
         type="submit"
         disabled={!isValid || submitting}
-        className="mt-1 rounded-lg bg-brand-cyan px-6 py-3 text-base font-semibold text-brand-dark transition hover:bg-brand-cyan-light disabled:cursor-not-allowed disabled:bg-brand-border disabled:text-brand-muted"
+        className="mt-1 rounded-full bg-brand-blue px-6 py-3.5 text-base font-semibold text-white transition hover:bg-brand-blue-deep disabled:cursor-not-allowed disabled:bg-brand-border-cool disabled:text-brand-muted"
       >
         {submitting ? 'Preparando seu diagnóstico…' : 'Ver meu diagnóstico →'}
       </button>
