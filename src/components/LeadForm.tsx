@@ -6,6 +6,7 @@ import type { Lead } from '@/types/assessment';
 interface LeadFormProps {
   onSubmit: (lead: Lead) => void;
   submitting?: boolean;
+  submitLabel?: string;
 }
 
 const inputClass =
@@ -15,7 +16,7 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 }
 
-export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
+export function LeadForm({ onSubmit, submitting, submitLabel = 'Ver meu diagnóstico →' }: LeadFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -131,7 +132,7 @@ export function LeadForm({ onSubmit, submitting }: LeadFormProps) {
         disabled={!isValid || submitting}
         className="mt-1 rounded-full bg-brand-blue px-6 py-3.5 text-base font-semibold text-white transition hover:bg-brand-blue-deep disabled:cursor-not-allowed disabled:bg-brand-border-cool disabled:text-brand-muted"
       >
-        {submitting ? 'Preparando seu diagnóstico…' : 'Ver meu diagnóstico →'}
+        {submitting ? 'Preparando seu diagnóstico…' : submitLabel}
       </button>
     </form>
   );

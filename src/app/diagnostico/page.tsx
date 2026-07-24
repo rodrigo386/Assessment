@@ -10,6 +10,8 @@ import { WizardNav } from '@/components/WizardNav';
 import { useAssessmentStore, TOTAL_ASSESSMENT_QUESTIONS } from '@/store/assessment-store';
 import { ALL_QUESTIONS, getPillarById } from '@/data/assessment-data';
 import { Icon } from '@/components/Icon';
+import { computeResult } from '@/lib/calculations';
+import { saveLead } from '@/lib/leads';
 import type { ScoreValue } from '@/types/assessment';
 
 const SCORE_VALUES: ScoreValue[] = [0, 1, 2, 3];
@@ -18,6 +20,7 @@ export default function DiagnosticoPage() {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
 
+  const lead = useAssessmentStore((s) => s.lead);
   const isComplete = useAssessmentStore((s) => s.isComplete);
   const answers = useAssessmentStore((s) => s.answers);
   const currentIndex = useAssessmentStore((s) => s.currentQuestionIndex);
@@ -26,12 +29,14 @@ export default function DiagnosticoPage() {
   const previousQuestion = useAssessmentStore((s) => s.previousQuestion);
   const completeAssessment = useAssessmentStore((s) => s.completeAssessment);
 
-  // Route guard — completed assessments go straight to the result
+  // Route guards — sem cadastro não há perguntas; concluídos vão ao resultado
   useEffect(() => {
     if (isComplete) {
       router.replace('/resultado');
+    } else if (!lead) {
+      router.replace('/cadastro');
     }
-  }, [isComplete, router]);
+  }, [isComplete, lead, router]);
 
   const currentQuestion = ALL_QUESTIONS[currentIndex];
   const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
@@ -53,11 +58,18 @@ export default function DiagnosticoPage() {
     if (!canGoForward) return;
     if (isLast) {
       completeAssessment();
+      // Atualiza o lead (já registrado no cadastro) com o resultado final.
+      // A resposta da última pergunta já está em `answers` (canGoForward exige score).
+      if (lead) {
+        void saveLead(lead, computeResult(answers)).catch((err) =>
+          console.error('Falha ao registrar resultado:', err),
+        );
+      }
       router.push('/resultado');
     } else {
       nextQuestion();
     }
-  }, [canGoForward, isLast, completeAssessment, nextQuestion, router]);
+  }, [canGoForward, isLast, completeAssessment, nextQuestion, router, lead, answers]);
 
   // Keyboard: ←/→ between options, Enter advances if valid, Esc goes back
   useEffect(() => {

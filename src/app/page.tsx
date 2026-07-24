@@ -81,6 +81,7 @@ export default function HomePage() {
   const reduceMotion = useReducedMotion();
   const isComplete = useAssessmentStore((s) => s.isComplete);
   const answers = useAssessmentStore((s) => s.answers);
+  const lead = useAssessmentStore((s) => s.lead);
   const reset = useAssessmentStore((s) => s.reset);
   const [hydrated, setHydrated] = useState(false);
 
@@ -94,8 +95,15 @@ export default function HomePage() {
   function handleStart() {
     if (hasCompleted) {
       reset();
+      router.push('/cadastro');
+      return;
     }
-    router.push('/diagnostico');
+    // Cadastro vem antes das perguntas; se já cadastrou e está no meio, retoma
+    if (lead && hasInProgress) {
+      router.push('/diagnostico');
+    } else {
+      router.push('/cadastro');
+    }
   }
 
   const float = (delay: number, distance = 10) =>
