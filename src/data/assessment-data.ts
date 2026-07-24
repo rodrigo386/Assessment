@@ -79,7 +79,7 @@ export const ASSESSMENT_DATA: Pillar[] = [
     number: 1,
     name: 'Visão e Apoio da Liderança',
     shortName: 'Estratégia',
-    icon: '🎯',
+    icon: 'target',
     description: 'Avalia se a liderança patrocina a IA como estratégia de negócio',
     recommendation:
       'Leve para a liderança casos de uso com retorno claro e formalize orçamento, patrocínio e metas para as iniciativas de IA.',
@@ -137,7 +137,7 @@ export const ASSESSMENT_DATA: Pillar[] = [
     number: 2,
     name: 'Preparação e Uso dos Dados',
     shortName: 'Dados',
-    icon: '🗄️',
+    icon: 'database',
     description: 'Avalia se os dados estão acessíveis, confiáveis e prontos para IA',
     recommendation:
       'Comece catalogando e limpando as bases mais usadas — dado confiável e acessível é o coração de qualquer iniciativa de IA.',
@@ -194,7 +194,7 @@ export const ASSESSMENT_DATA: Pillar[] = [
     number: 3,
     name: 'Pessoas, Cultura e Trabalho em Equipe',
     shortName: 'Pessoas & Cultura',
-    icon: '🤝',
+    icon: 'users',
     description: 'Avalia formação, colaboração e segurança psicológica para inovar',
     recommendation:
       'Crie trilhas de formação em IA para áreas técnicas e não técnicas e monte squads multidisciplinares para os primeiros casos de uso.',
@@ -252,7 +252,7 @@ export const ASSESSMENT_DATA: Pillar[] = [
     number: 4,
     name: 'Responsabilidade, Segurança e Ética',
     shortName: 'Ética & Segurança',
-    icon: '🛡️',
+    icon: 'shield',
     description: 'Avalia governança, privacidade e uso responsável de IA',
     recommendation:
       'Defina uma política mínima de uso de IA: o que pode, o que não pode, quem responde por cada uso e como reportar problemas.',
@@ -309,7 +309,7 @@ export const ASSESSMENT_DATA: Pillar[] = [
     number: 5,
     name: 'Processos e Colocação em Prática',
     shortName: 'Processos',
-    icon: '⚙️',
+    icon: 'cog',
     description: 'Avalia integração da IA na operação e capacidade de sustentá-la',
     recommendation:
       'Tire a IA do piloto: integre-a nas ferramentas do dia a dia, com manutenção regular, monitoramento e infraestrutura que escale.',
@@ -367,7 +367,7 @@ export const ASSESSMENT_DATA: Pillar[] = [
     number: 6,
     name: 'Medição do Sucesso',
     shortName: 'Valor Gerado',
-    icon: '📈',
+    icon: 'trending-up',
     description: 'Avalia se o retorno da IA é medido e usado para evoluir',
     recommendation:
       'Defina KPIs para cada iniciativa de IA e meça, de forma recorrente, as horas e o dinheiro que ela economiza para o negócio.',

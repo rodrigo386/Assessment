@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { Lead } from '@/types/assessment';
+import { Icon } from '@/components/Icon';
 
 interface ExportPDFButtonProps {
   lead: Lead;
@@ -33,7 +34,7 @@ export function ExportPDFButton({ lead }: ExportPDFButtonProps) {
         disabled={isExporting}
         className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 disabled:cursor-wait disabled:opacity-60"
       >
-        <span>📄</span>
+        <Icon name="download" className="h-4 w-4" />
         {isExporting ? 'Gerando PDF…' : 'Baixar relatório PDF'}
       </button>
       {error && <p className="text-xs text-brand-danger">{error}</p>}

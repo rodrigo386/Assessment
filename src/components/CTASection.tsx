@@ -4,6 +4,7 @@ import type { AssessmentResult, Lead } from '@/types/assessment';
 import { buildWhatsAppURL } from '@/lib/whatsapp';
 import { SITE_CONFIG } from '@/data/site-config';
 import { ExportPDFButton } from '@/components/ExportPDFButton';
+import { Icon } from '@/components/Icon';
 
 interface CTASectionProps {
   lead: Lead;
@@ -29,7 +30,7 @@ export function CTASection({ lead, result }: CTASectionProps) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#1fb855]"
         >
-          <span>💬</span> Falar com um especialista
+          <Icon name="message-circle" className="h-4 w-4" /> Falar com um especialista
         </a>
         <a
           href={SITE_CONFIG.schedulingUrl}
@@ -37,7 +38,7 @@ export function CTASection({ lead, result }: CTASectionProps) {
           rel="noopener noreferrer"
           className="glow-blue inline-flex items-center gap-2 rounded-full bg-brand-blue px-5 py-3 text-sm font-semibold text-white hover:bg-brand-blue-deep"
         >
-          <span>📅</span> Agendar uma conversa
+          <Icon name="calendar" className="h-4 w-4" /> Agendar uma conversa
         </a>
         <ExportPDFButton lead={lead} />
       </div>

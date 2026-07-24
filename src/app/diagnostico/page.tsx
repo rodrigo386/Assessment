@@ -9,6 +9,7 @@ import { QuestionCard } from '@/components/QuestionCard';
 import { WizardNav } from '@/components/WizardNav';
 import { useAssessmentStore, TOTAL_ASSESSMENT_QUESTIONS } from '@/store/assessment-store';
 import { ALL_QUESTIONS, getPillarById } from '@/data/assessment-data';
+import { Icon } from '@/components/Icon';
 import type { ScoreValue } from '@/types/assessment';
 
 const SCORE_VALUES: ScoreValue[] = [0, 1, 2, 3];
@@ -125,7 +126,7 @@ export default function DiagnosticoPage() {
           >
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-brand-blue-deep">
-                <span className="text-lg">{pillar.icon}</span>
+                <Icon name={pillar.icon} className="h-4 w-4" />
                 <span>
                   Dimensão {pillar.number} · {pillar.name}
                 </span>
