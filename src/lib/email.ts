@@ -1,11 +1,19 @@
 import type { AssessmentResult, Lead } from '@/types/assessment';
 import { ASSESSMENT_DATA } from '@/data/assessment-data';
 
-// Destinatários das notificações de lead
-export const NOTIFY_EMAILS = [
+// Destinatários das notificações de lead.
+// Podem ser sobrescritos por NOTIFY_EMAILS (lista separada por vírgula).
+const DEFAULT_NOTIFY_EMAILS = [
   'rodrigo.costa@iagentics.com.br',
   'vinicius.ferreira@iagentics.com.br',
 ];
+
+export function getNotifyEmails(): string[] {
+  const fromEnv = process.env.NOTIFY_EMAILS?.split(',')
+    .map((e) => e.trim())
+    .filter(Boolean);
+  return fromEnv?.length ? fromEnv : DEFAULT_NOTIFY_EMAILS;
+}
 
 // Resultado serializado que chega do cliente (o objeto completo não é enviado pela rede)
 export interface ResultSummary {
