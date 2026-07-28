@@ -2,11 +2,10 @@ import type { AssessmentResult, Lead } from '@/types/assessment';
 import { ASSESSMENT_DATA } from '@/data/assessment-data';
 
 // Destinatários das notificações de lead.
-// Podem ser sobrescritos por NOTIFY_EMAILS (lista separada por vírgula).
-const DEFAULT_NOTIFY_EMAILS = [
-  'rodrigo.costa@iagentics.com.br',
-  'vinicius.ferreira@iagentics.com.br',
-];
+// Podem ser sobrescritos por NOTIFY_EMAILS (lista separada por vírgula) —
+// use quando quiser incluir mais pessoas (ex.: vinicius.ferreira@iagentics.com.br),
+// o que exige o domínio verificado no Resend.
+const DEFAULT_NOTIFY_EMAILS = ['rodrigo.costa@iagentics.com.br'];
 
 export function getNotifyEmails(): string[] {
   const fromEnv = process.env.NOTIFY_EMAILS?.split(',')
