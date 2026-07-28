@@ -11,7 +11,16 @@ function slugify(input: string): string {
     .slice(0, 40);
 }
 
-export async function exportResultsPDF(lead: Lead): Promise<void> {
+export function buildPdfFilename(lead: Lead): string {
+  const today = new Date().toISOString().slice(0, 10);
+  return `ia-spend-lab-diagnostico-${slugify(lead.company)}-${today}.pdf`;
+}
+
+/**
+ * Renderiza o bloco #pdf-content em um PDF A4 de página única.
+ * Retorna a instância jsPDF para que o chamador decida salvar e/ou serializar.
+ */
+async function renderPdf(): Promise<import('jspdf').jsPDF> {
   const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
     import('html2canvas-pro'),
     import('jspdf'),
@@ -55,13 +64,15 @@ export async function exportResultsPDF(lead: Lead): Promise<void> {
     // Center horizontally if scaled down
     const xOffset = margin + (contentWidth - imgWidth) / 2;
 
-    const imgData = canvas.toDataURL('image/png');
+    // JPEG comprimido: mantém a leitura nítida e deixa o arquivo leve o bastante
+    // para ser enviado como anexo de e-mail (PNG gerava ~20 MB).
+    const imgData = canvas.toDataURL('image/jpeg', 0.85);
 
     // Fill the PDF background with the cream theme color
     pdf.setFillColor(247, 249, 252); // #f7f9fc
     pdf.rect(0, 0, pageWidth, pageHeight, 'F');
 
-    pdf.addImage(imgData, 'PNG', xOffset, margin, imgWidth, imgHeight);
+    pdf.addImage(imgData, 'JPEG', xOffset, margin, imgWidth, imgHeight, undefined, 'FAST');
 
     // Footer — dark text on light background
     pdf.setFontSize(7);
@@ -73,10 +84,21 @@ export async function exportResultsPDF(lead: Lead): Promise<void> {
       { align: 'center' },
     );
 
-    const today = new Date().toISOString().slice(0, 10);
-    const filename = `ia-spend-lab-diagnostico-${slugify(lead.company)}-${today}.pdf`;
-    pdf.save(filename);
+    return pdf;
   } finally {
     document.body.classList.remove('pdf-export');
   }
+}
+
+/** Gera o PDF e dispara o download no navegador. */
+export async function exportResultsPDF(lead: Lead): Promise<void> {
+  const pdf = await renderPdf();
+  pdf.save(buildPdfFilename(lead));
+}
+
+/** Gera o PDF e devolve o conteúdo em base64 (sem baixar) — usado no envio por e-mail. */
+export async function generateResultsPDFBase64(): Promise<string> {
+  const pdf = await renderPdf();
+  const dataUri = pdf.output('datauristring');
+  return dataUri.slice(dataUri.indexOf(',') + 1);
 }

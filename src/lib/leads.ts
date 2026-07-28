@@ -1,27 +1,35 @@
 import type { AssessmentResult, Lead } from '@/types/assessment';
+import { summarizeResult } from '@/lib/email';
 
-// Captura de lead — MOCK.
-// Chamada em dois momentos: no cadastro (antes das perguntas, sem `result`)
-// e na conclusão do diagnóstico (com `result`).
-// TODO: quando o backend for definido (Supabase, webhook, CRM), trocar o corpo
-// desta função por um POST para a API mantendo a mesma assinatura.
-// O restante do app não precisa mudar.
-export async function saveLead(lead: Lead, result?: AssessmentResult): Promise<void> {
+/**
+ * Notifica a equipe IAgentics por e-mail.
+ * Chamada em dois momentos:
+ *  - no cadastro (antes das perguntas), sem `result`
+ *  - na conclusão do diagnóstico, com `result` e o PDF em anexo
+ * Falhas nunca bloqueiam o fluxo do usuário — apenas registram no console.
+ */
+export async function saveLead(
+  lead: Lead,
+  result?: AssessmentResult,
+  pdf?: { base64: string; filename: string },
+): Promise<void> {
   const payload = {
-    stage: result ? 'diagnostico_concluido' : 'cadastro',
     lead,
-    result: result
-      ? {
-          totalScore: result.totalScore,
-          totalMax: result.totalMax,
-          totalPercentage: result.totalPercentage,
-          level: result.level.id,
-          pillars: Object.fromEntries(
-            Object.entries(result.pillarScores).map(([id, s]) => [id, s.percentage]),
-          ),
-        }
-      : null,
+    result: result ? summarizeResult(result) : null,
+    pdfBase64: pdf?.base64 ?? null,
+    pdfFilename: pdf?.filename ?? null,
   };
-  // Por ora apenas registra no console para inspeção durante o desenvolvimento.
-  console.info('[IA Spend Lab] Lead (mock):', payload);
+
+  try {
+    const res = await fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok && res.status !== 202) {
+      console.error('[IA Spend Lab] Notificação falhou:', res.status);
+    }
+  } catch (err) {
+    console.error('[IA Spend Lab] Erro ao notificar:', err);
+  }
 }

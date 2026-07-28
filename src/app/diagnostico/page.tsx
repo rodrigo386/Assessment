@@ -10,8 +10,6 @@ import { WizardNav } from '@/components/WizardNav';
 import { useAssessmentStore, TOTAL_ASSESSMENT_QUESTIONS } from '@/store/assessment-store';
 import { ALL_QUESTIONS, getPillarById } from '@/data/assessment-data';
 import { Icon } from '@/components/Icon';
-import { computeResult } from '@/lib/calculations';
-import { saveLead } from '@/lib/leads';
 import type { ScoreValue } from '@/types/assessment';
 
 const SCORE_VALUES: ScoreValue[] = [0, 1, 2, 3];
@@ -58,18 +56,13 @@ export default function DiagnosticoPage() {
     if (!canGoForward) return;
     if (isLast) {
       completeAssessment();
-      // Atualiza o lead (já registrado no cadastro) com o resultado final.
-      // A resposta da última pergunta já está em `answers` (canGoForward exige score).
-      if (lead) {
-        void saveLead(lead, computeResult(answers)).catch((err) =>
-          console.error('Falha ao registrar resultado:', err),
-        );
-      }
+      // O e-mail de conclusão (com o PDF em anexo) é enviado pela página de resultado,
+      // onde o relatório existe no DOM para ser renderizado.
       router.push('/resultado');
     } else {
       nextQuestion();
     }
-  }, [canGoForward, isLast, completeAssessment, nextQuestion, router, lead, answers]);
+  }, [canGoForward, isLast, completeAssessment, nextQuestion, router]);
 
   // Keyboard: ←/→ between options, Enter advances if valid, Esc goes back
   useEffect(() => {
