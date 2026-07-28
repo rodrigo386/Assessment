@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -12,6 +12,7 @@ import { Icon } from '@/components/Icon';
 import { useAssessmentStore } from '@/store/assessment-store';
 import { ASSESSMENT_DATA } from '@/data/assessment-data';
 import { computeResult } from '@/lib/calculations';
+import { saveLead } from '@/lib/leads';
 import type { MaturityLevelId } from '@/types/assessment';
 
 const RadarChart = dynamic(
@@ -48,6 +49,28 @@ export default function ResultadoPage() {
     if (!isComplete) return null;
     return computeResult(answers);
   }, [answers, isComplete]);
+
+  // Envia o e-mail de conclusão (dados do lead + PDF do diagnóstico em anexo).
+  // Roda uma única vez por sessão de resultado; falhas não afetam a tela.
+  const notifiedRef = useRef(false);
+  useEffect(() => {
+    if (!lead || !result || notifiedRef.current) return;
+    notifiedRef.current = true;
+
+    const timer = window.setTimeout(async () => {
+      try {
+        const { generateResultsPDFBase64, buildPdfFilename } = await import('@/lib/pdf');
+        const base64 = await generateResultsPDFBase64();
+        await saveLead(lead, result, { base64, filename: buildPdfFilename(lead) });
+      } catch (err) {
+        // Se o PDF falhar, ainda notifica com os dados e o resultado
+        console.error('Falha ao gerar PDF para o e-mail:', err);
+        await saveLead(lead, result);
+      }
+    }, 1200); // aguarda o radar e as animações renderizarem
+
+    return () => window.clearTimeout(timer);
+  }, [lead, result]);
 
   if (!result || !lead) {
     return (
