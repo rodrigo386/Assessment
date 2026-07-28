@@ -1,5 +1,5 @@
 import {
-  NOTIFY_EMAILS,
+  getNotifyEmails,
   buildHtml,
   buildSubject,
   buildText,
@@ -36,7 +36,7 @@ async function sendWithResend(payload: NotifyPayload): Promise<void> {
 
   const body: Record<string, unknown> = {
     from,
-    to: NOTIFY_EMAILS,
+    to: getNotifyEmails(),
     reply_to: lead.email,
     subject: buildSubject(lead, result),
     html: buildHtml(lead, result),
@@ -49,7 +49,10 @@ async function sendWithResend(payload: NotifyPayload): Promise<void> {
     ];
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
+  // RESEND_API_URL permite apontar para um mock/relay em testes; padrão é a API oficial
+  const endpoint = process.env.RESEND_API_URL || 'https://api.resend.com/emails';
+
+  const res = await fetch(endpoint, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -82,7 +85,7 @@ async function sendWithSmtp(payload: NotifyPayload): Promise<void> {
 
   await transporter.sendMail({
     from: process.env.EMAIL_FROM || SMTP_USER,
-    to: NOTIFY_EMAILS.join(','),
+    to: getNotifyEmails().join(','),
     replyTo: lead.email,
     subject: buildSubject(lead, result),
     html: buildHtml(lead, result),
