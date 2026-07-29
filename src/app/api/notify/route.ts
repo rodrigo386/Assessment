@@ -102,6 +102,22 @@ async function sendWithSmtp(payload: NotifyPayload): Promise<void> {
   });
 }
 
+/**
+ * Diagnóstico de configuração (não expõe segredos).
+ * Útil para conferir em produção se o provedor de e-mail está configurado:
+ *   GET https://<dominio>/api/notify
+ */
+export async function GET() {
+  const hasResend = !!process.env.RESEND_API_KEY;
+  const hasSmtp = !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  return Response.json({
+    ok: hasResend || hasSmtp,
+    provider: hasResend ? 'resend' : hasSmtp ? 'smtp' : null,
+    from: process.env.EMAIL_FROM ? 'configurado' : 'padrão (onboarding@resend.dev)',
+    recipients: getNotifyEmails(),
+  });
+}
+
 export async function POST(request: Request) {
   let payload: NotifyPayload;
   try {

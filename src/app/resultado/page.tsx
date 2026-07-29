@@ -60,14 +60,22 @@ export default function ResultadoPage() {
     const timer = window.setTimeout(async () => {
       try {
         const { generateResultsPDFBase64, buildPdfFilename } = await import('@/lib/pdf');
-        const base64 = await generateResultsPDFBase64();
-        await saveLead(lead, result, { base64, filename: buildPdfFilename(lead) });
+        // Se o PDF demorar demais, envia sem anexo em vez de arriscar perder o e-mail
+        const base64 = await Promise.race([
+          generateResultsPDFBase64(),
+          new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 8000)),
+        ]);
+        if (base64) {
+          await saveLead(lead, result, { base64, filename: buildPdfFilename(lead) });
+        } else {
+          await saveLead(lead, result);
+        }
       } catch (err) {
         // Se o PDF falhar, ainda notifica com os dados e o resultado
         console.error('Falha ao gerar PDF para o e-mail:', err);
         await saveLead(lead, result);
       }
-    }, 1200); // aguarda o radar e as animações renderizarem
+    }, 600); // aguarda o radar e as animações renderizarem
 
     return () => window.clearTimeout(timer);
   }, [lead, result]);
