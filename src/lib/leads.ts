@@ -20,11 +20,16 @@ export async function saveLead(
     pdfFilename: pdf?.filename ?? null,
   };
 
+  const body = JSON.stringify(payload);
+
   try {
     const res = await fetch('/api/notify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body,
+      // keepalive garante a entrega mesmo se a aba for fechada logo em seguida
+      // (só vale para corpos pequenos — o limite do navegador é 64 KB)
+      keepalive: body.length < 60_000,
     });
     if (!res.ok && res.status !== 202) {
       console.error('[IA Spend Lab] Notificação falhou:', res.status);
