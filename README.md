@@ -9,11 +9,11 @@ O visitante informa seus dados de contato, responde **24 perguntas em 6 dimensõ
 1. `/` — landing page com a proposta de valor do IA Spend Lab
 2. `/cadastro` — captura do lead (nome, e-mail, empresa, cargo + consentimento LGPD) **antes** das perguntas, para não perder o contato em caso de abandono
 3. `/diagnostico` — wizard com as 24 perguntas (escala Inexistente → Ocasional → Definido → Integrado)
-4. `/resultado` — diagnóstico completo, com CTAs de WhatsApp, agendamento e PDF
+4. `/resultado` — diagnóstico completo, com CTAs de WhatsApp e download do PDF
 
 ## Configuração
 
-Os contatos ficam centralizados em `src/data/site-config.ts` — **troque os placeholders** de WhatsApp (`whatsappNumber`) e agendamento (`schedulingUrl`) antes de publicar.
+Os contatos ficam centralizados em `src/data/site-config.ts` (WhatsApp em `whatsappNumber`).
 
 ### Notificação por e-mail
 
